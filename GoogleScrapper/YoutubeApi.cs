@@ -65,8 +65,8 @@ namespace GoogleScrapper
                 searchListRequest.Q = Busqueda; // Replace with your search term.
                 searchListRequest.Type = TipoBusqueda;
                 searchListRequest.MaxResults = this.maxResults;
-                searchListRequest.PublishedAfter = this.fechaInicio.ToString("yyyy-MM-ddTHH:mm:ssZ");
-                searchListRequest.PublishedBefore = this.fechaFin.ToString("yyyy-MM-ddTHH:mm:ssZ");
+                searchListRequest.PublishedAfterDateTimeOffset = this.fechaInicio;
+                searchListRequest.PublishedAfterDateTimeOffset = this.fechaFin;
                 searchListRequest.RegionCode = this.regionCode;
                 searchListRequest.RegionCode = Pais;
                 if (Idioma != "" && Idioma != "iv")
@@ -118,8 +118,17 @@ namespace GoogleScrapper
             {
                 var youtubeService = GetYouTubeService();
                 var canalInfo = youtubeService.Channels.List("snippet,contentDetails,statistics");
-                if(esId)
-                    canalInfo.Id= identificador;
+                if (esId)
+                {
+                    if (identificador.Contains("@"))
+                    {
+                        canalInfo.ForHandle = identificador;
+                    }
+                    else 
+                    {
+                        canalInfo.Id = identificador;
+                    }
+                }
                 else
                     canalInfo.ForUsername = identificador;
                 canalInfo.MaxResults = 50;

@@ -450,7 +450,9 @@ namespace GoogleScrapper
                 {
                     if (IDCanalTXBX.Text.Contains("@"))
                     {
-                        MessageBox.Show("La Url contiene el nombre de Usuario y no la Id del Canal.", "Error al Obtener los Videos desde la Url del Canal");
+                        IdCanal = IdCanal.Substring(IdCanal.IndexOf('@'));
+                        if (IdCanal.Contains('?'))
+                            IdCanal = IdCanal.Remove(IdCanal.IndexOf('?'));
                     }
                     else
                     {

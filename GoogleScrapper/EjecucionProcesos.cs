@@ -31,7 +31,7 @@ namespace GoogleScrapper
                 bool resp = true;
                 using (Process ytdl = new Process())
                 {
-                    ytdl.StartInfo.FileName = "yt-dlp.exe";
+                    ytdl.StartInfo.FileName = ObtenerDirEjecYtDlp();
                     ytdl.StartInfo.Arguments = $"-s {Url}";
                     ytdl.StartInfo.UseShellExecute = false;
                     ytdl.StartInfo.CreateNoWindow = true;
@@ -62,7 +62,7 @@ namespace GoogleScrapper
             {
                 using (Process ytdl = new Process())
                 {
-                    ytdl.StartInfo.FileName = "yt-dlp.exe";
+                    ytdl.StartInfo.FileName = ObtenerDirEjecYtDlp();
                     ytdl.StartInfo.Arguments = "--list-extractors";
                     ytdl.StartInfo.UseShellExecute = false;
                     ytdl.StartInfo.CreateNoWindow = true;
@@ -90,7 +90,7 @@ namespace GoogleScrapper
 
                 using (Process ytdl = new Process())
                 {
-                    ytdl.StartInfo.FileName = "yt-dlp.exe";
+                    ytdl.StartInfo.FileName = ObtenerDirEjecYtDlp();
                     if (!SoloAudio)
                     {                                                                                                  
                         ytdl.StartInfo.Arguments = $"{(ComprimirVideo ? DescargaVideoForm.ComandoComprimirVideo : "")} -P \"{Directoy}\" {(ComprimirVideo ? "--check-formats -f mp4" : "")} -o \"%(title)s.%(ext)s\" {ListaUrls} --add-metadata {(AgregarThumbnail ? "--compat-options embed-thumbnail-atomicparsley" : "")}";
@@ -497,6 +497,19 @@ namespace GoogleScrapper
             {
                 MessageBox.Show(ex.Message, "Error al ejecutar SMPlayer");
             }
+        }
+        /// <summary>
+        /// Obtiene la direccion del ejecutable de yt-dlp.exe
+        /// </summary>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
+        public static string ObtenerDirEjecYtDlp()
+        {
+            if (string.IsNullOrWhiteSpace(Configuraciones.YtDlpExe))
+            {
+                throw new Exception("Direccion del ejecutable de yt-dlp.exe vacia");
+            }
+            return Configuraciones.YtDlpExe;
         }
 
         #endregion

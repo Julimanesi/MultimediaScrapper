@@ -42,9 +42,12 @@ namespace GoogleScrapper
 
         private string PathDirectorioResultadoBusqueda { get; } = Path.Combine(Directory.GetCurrentDirectory(), "Resultados de Busqueda");
 
+        private string ConfigFilePath { get; }  = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "configMultimScrapper.json");
+
         public MainForm()
         {
             InitializeComponent();
+            CargarConfiguraciones();
             FechaInicioDTP.Value = DateTime.Now.AddYears(-1);
             FechaFinDTP.Value = DateTime.Now;
             FechaInicioDTP.MaxDate = DateTime.Now;
@@ -56,7 +59,7 @@ namespace GoogleScrapper
             EjecucionProcesos.Inicializar();
             DuracionYoutubeVideoCBX.DataSource = Enum.GetValues(typeof(SearchResource.ListRequest.VideoDurationEnum));
             var allregions = CultureInfo.GetCultures(CultureTypes.SpecificCultures).Where(x => !x.Equals(CultureInfo.InvariantCulture))
-            .Where(x => !x.IsNeutralCulture).Select(x => new RegionInfo(x.LCID)).DistinctBy(x => x.GeoId).OrderBy(x => x.EnglishName).ToList();
+            .Where(x => !x.IsNeutralCulture).Select(x => new RegionInfo(x.Name)).DistinctBy(x => x.GeoId).OrderBy(x => x.EnglishName).ToList();
             PaisComboBox.DataSource = allregions;
             PaisComboBox.ValueMember = "Name";
             PaisComboBox.DisplayMember = "EnglishName";
@@ -234,6 +237,7 @@ namespace GoogleScrapper
             var resultadoVideosReproducibles = new ConcurrentBag<ResultadoVideo>();
             try
             {
+                EjecucionProcesos.ObtenerDirEjecYtDlp();//Lo hago para que tire una excepcion si no tiene la direccion del ejecutable
                 List<ResultadoVideo> resultadoVideos = videoScrapper.ObtenerLinksVideos(pagina);
                 if (SoloListaExtYtdlCKBX.Checked)
                     //resultadoVideos = resultadoVideos.Where(x => ListaEstractores.Any(c => x.URLVideo.Split(".")[1].ToLower() == c.ToLower())).ToList();
@@ -476,10 +480,6 @@ namespace GoogleScrapper
                     IdlistaRep = IdlistaRep.Substring(IdlistaRep.IndexOf("list=") + 5);
                     if (IdlistaRep.Contains('&'))
                         IdlistaRep = IdlistaRep.Remove(IdlistaRep.IndexOf('&'));
-                }
-                else
-                {
-                    IdlistaRep = IDListaReprodTXBX.Text;
                 }
                 ObtenerVideosDesdeIDListaReproduccion(IdlistaRep);
             }
@@ -1382,7 +1382,7 @@ namespace GoogleScrapper
             ImagenVideoPicBx.DoubleClick += AlDobleClickImagen;
             ImagenVideoPicBx.Tag = false;
             return ImagenVideoPicBx;
-        }        
+        }
 
         private void OnImagenSeleccionado(PictureBox ImagenVideoPicBx)
         {
@@ -1453,7 +1453,7 @@ namespace GoogleScrapper
                 MessageBox.Show(ex.Message, "Error al intentar guardar las imagenes");
             }
         }
-       
+
         #endregion
 
         #region Descargar/Editar Videos Directamente
@@ -1526,7 +1526,80 @@ namespace GoogleScrapper
 
         #endregion
 
-        
+        #region Configuraciones
+
+        private void CargarConfiguraciones()
+        {
+            try
+            {
+                if (File.Exists(ConfigFilePath))
+                {
+                    var configuracionesApp = JsonConvert.DeserializeObject<ConfiguracionesApp>(File.ReadAllText(ConfigFilePath));
+                    Configuraciones.YoutubeApiKey = configuracionesApp?.YoutubeApiKey ?? "";
+                    Configuraciones.YtDlpExe = configuracionesApp?.PathExeFileYtDlp ?? "";
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al cargar las Configuraciones: " + ex.Message, "Error Configuraciones");
+            }
+        }
+
+        private void CargarConfiguracionesTab(object sender, EventArgs e)
+        {
+            try
+            {
+                YTApiKeyTXBX.Text = Configuraciones.YoutubeApiKey;
+                PathFileYtDlpTXBX.Text = Configuraciones.YtDlpExe;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al cargar las Configuraciones: " + ex.Message, "Error Configuraciones");
+            }
+        }
+
+        private void GuardarConfigBTN_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                ConfiguracionesApp configuracionesApp = new ConfiguracionesApp();
+
+                configuracionesApp.YoutubeApiKey = YTApiKeyTXBX.Text;
+                Configuraciones.YoutubeApiKey = configuracionesApp.YoutubeApiKey;
+
+                configuracionesApp.PathExeFileYtDlp = PathFileYtDlpTXBX.Text;
+                Configuraciones.YtDlpExe = configuracionesApp.PathExeFileYtDlp;
+
+                File.WriteAllText(ConfigFilePath, JsonConvert.SerializeObject(configuracionesApp));
+                MessageBox.Show("Configuracion Guardada!");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al Guardar las Configuraciones: " + ex.Message, "Error Configuraciones");
+            }
+        }
+
+        private void BuscarPathFileYtDlpBTN_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                OpenFileDialog ofd = new OpenFileDialog();
+                //ofd.InitialDirectory = "C:\\";
+                ofd.Filter = "All executable (*.exe)|*.exe";
+                ofd.Multiselect = false;
+                if (ofd.ShowDialog() == DialogResult.OK)
+                {
+                    PathFileYtDlpTXBX.Text = ofd.FileName;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al buscar el archivo yt-dlp.exe: " + ex.Message, "Error Configuraciones");
+            }
+        }
+
+        #endregion
+
     }
     public class HistorialBusquedaItem
     {

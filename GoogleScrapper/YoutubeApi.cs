@@ -59,11 +59,7 @@ namespace GoogleScrapper
         {
             try
             {
-                var youtubeService = new YouTubeService(new BaseClientService.Initializer()
-                {
-                    ApiKey = KeyAndPasswords.YoutubeApiKey,
-                    ApplicationName = this.GetType().ToString()
-                });
+                var youtubeService = GetYouTubeService();
 
                 var searchListRequest = youtubeService.Search.List("snippet");
                 searchListRequest.Q = Busqueda; // Replace with your search term.
@@ -101,11 +97,7 @@ namespace GoogleScrapper
         {
             try
             {
-                var youtubeService = new YouTubeService(new BaseClientService.Initializer()
-                {
-                    ApiKey = KeyAndPasswords.YoutubeApiKey,
-                    //ApplicationName = this.GetType().ToString()
-                });
+                var youtubeService = GetYouTubeService();
                 var playlistItemsListRequest = youtubeService.PlaylistItems.List("snippet,contentDetails,status");
                 playlistItemsListRequest.PlaylistId = playListId;
                 playlistItemsListRequest.MaxResults = 50;
@@ -124,11 +116,7 @@ namespace GoogleScrapper
         {
             try
             {
-                var youtubeService = new YouTubeService(new BaseClientService.Initializer()
-                {
-                    ApiKey = KeyAndPasswords.YoutubeApiKey,
-                    //ApplicationName = this.GetType().ToString()
-                });
+                var youtubeService = GetYouTubeService();
                 var canalInfo = youtubeService.Channels.List("snippet,contentDetails,statistics");
                 if(esId)
                     canalInfo.Id= identificador;
@@ -148,11 +136,7 @@ namespace GoogleScrapper
         {
             try
             {
-                var youtubeService = new YouTubeService(new BaseClientService.Initializer()
-                {
-                    ApiKey = KeyAndPasswords.YoutubeApiKey,
-                    //ApplicationName = this.GetType().ToString()
-                });
+                var youtubeService = GetYouTubeService();
                 var videoInfo = youtubeService.Videos.List("snippet,contentDetails,statistics,recordingDetails,player,topicDetails");
                 videoInfo.Id = videoId;
                 videoInfo.MaxResults = 50;
@@ -169,11 +153,7 @@ namespace GoogleScrapper
         {
             try
             {
-                var youtubeService = new YouTubeService(new BaseClientService.Initializer()
-                {
-                    ApiKey = KeyAndPasswords.YoutubeApiKey,
-                    //ApplicationName = this.GetType().ToString()
-                });
+                var youtubeService = GetYouTubeService();
                 var playListInfo = youtubeService.Playlists.List("snippet,status,contentDetails");
                 playListInfo.Id = playListId;
                 playListInfo.MaxResults = 50;
@@ -195,11 +175,7 @@ namespace GoogleScrapper
         {
             try
             {
-                var youtubeService = new YouTubeService(new BaseClientService.Initializer()
-                {
-                    ApiKey = KeyAndPasswords.YoutubeApiKey,
-                    //ApplicationName = this.GetType().ToString()
-                });
+                var youtubeService = GetYouTubeService();
                 var canalInfo = youtubeService.Channels.List("snippet,contentDetails,statistics");
                 if (esId)
                     canalInfo.Id = identificador;
@@ -224,11 +200,7 @@ namespace GoogleScrapper
         {
             try
             {
-                var youtubeService = new YouTubeService(new BaseClientService.Initializer()
-                {
-                    ApiKey = KeyAndPasswords.YoutubeApiKey,
-                    //ApplicationName = this.GetType().ToString()
-                });
+                var youtubeService = GetYouTubeService();
                 var videoInfo = youtubeService.Videos.List("snippet,contentDetails,statistics,recordingDetails,player,topicDetails");
                 videoInfo.Id = videoId;
                 videoInfo.MaxResults = 50;
@@ -262,6 +234,18 @@ namespace GoogleScrapper
                 }
             }
             return videoId;
+        }
+
+        private static YouTubeService GetYouTubeService()
+        {
+            if (string.IsNullOrWhiteSpace(Configuraciones.YoutubeApiKey))
+            {
+                throw new Exception("Api Key de YouTube Vacia");
+            }
+            return new YouTubeService(new BaseClientService.Initializer()
+            {
+                ApiKey = Configuraciones.YoutubeApiKey,
+            });
         }
 
     }

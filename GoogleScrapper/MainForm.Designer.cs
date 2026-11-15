@@ -163,7 +163,14 @@
             label20 = new Label();
             DescargaDirecVideosBTN = new Button();
             URLsDDVideosRTB = new RichTextBox();
+            ConfiguracionTab = new TabPage();
+            PathFileYtDlpTXBX = new TextBox();
+            label33 = new Label();
+            YTApiKeyTXBX = new TextBox();
+            label32 = new Label();
+            GuardarConfigBTN = new Button();
             VerificarVideosbackgrWorker = new System.ComponentModel.BackgroundWorker();
+            BuscarPathFileYtDlpBTN = new Button();
             tabControl1.SuspendLayout();
             YoutubeTag.SuspendLayout();
             BotoneraYoutube.SuspendLayout();
@@ -183,6 +190,7 @@
             BusquedaImagenFiltrosPanel.SuspendLayout();
             ImagControlesPanel.SuspendLayout();
             Descargatag.SuspendLayout();
+            ConfiguracionTab.SuspendLayout();
             SuspendLayout();
             // 
             // tabControl1
@@ -191,6 +199,7 @@
             tabControl1.Controls.Add(VideoTag);
             tabControl1.Controls.Add(ImagenTag);
             tabControl1.Controls.Add(Descargatag);
+            tabControl1.Controls.Add(ConfiguracionTab);
             tabControl1.Dock = DockStyle.Fill;
             tabControl1.Location = new Point(0, 0);
             tabControl1.Name = "tabControl1";
@@ -333,7 +342,7 @@
             // label24
             // 
             label24.AutoSize = true;
-            label24.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point);
+            label24.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             label24.Location = new Point(1, 116);
             label24.Name = "label24";
             label24.Size = new Size(132, 20);
@@ -524,7 +533,7 @@
             // label7
             // 
             label7.AutoSize = true;
-            label7.Font = new Font("Segoe UI", 9F, FontStyle.Regular, GraphicsUnit.Point);
+            label7.Font = new Font("Segoe UI", 9F);
             label7.ForeColor = SystemColors.InfoText;
             label7.Location = new Point(2, 87);
             label7.Name = "label7";
@@ -1139,7 +1148,6 @@
             LinkVideosLB.DisplayMember = "Title";
             LinkVideosLB.FormattingEnabled = true;
             LinkVideosLB.HorizontalScrollbar = true;
-            LinkVideosLB.ItemHeight = 20;
             LinkVideosLB.Location = new Point(3, 282);
             LinkVideosLB.Name = "LinkVideosLB";
             LinkVideosLB.SelectionMode = SelectionMode.MultiExtended;
@@ -1552,12 +1560,81 @@
             URLsDDVideosRTB.TabIndex = 0;
             URLsDDVideosRTB.Text = "";
             // 
+            // ConfiguracionTab
+            // 
+            ConfiguracionTab.Controls.Add(BuscarPathFileYtDlpBTN);
+            ConfiguracionTab.Controls.Add(PathFileYtDlpTXBX);
+            ConfiguracionTab.Controls.Add(label33);
+            ConfiguracionTab.Controls.Add(YTApiKeyTXBX);
+            ConfiguracionTab.Controls.Add(label32);
+            ConfiguracionTab.Controls.Add(GuardarConfigBTN);
+            ConfiguracionTab.Location = new Point(4, 29);
+            ConfiguracionTab.Name = "ConfiguracionTab";
+            ConfiguracionTab.Padding = new Padding(3);
+            ConfiguracionTab.Size = new Size(1171, 899);
+            ConfiguracionTab.TabIndex = 4;
+            ConfiguracionTab.Text = "Configuracion";
+            ConfiguracionTab.UseVisualStyleBackColor = true;
+            ConfiguracionTab.Enter += CargarConfiguracionesTab;
+            // 
+            // PathFileYtDlpTXBX
+            // 
+            PathFileYtDlpTXBX.Location = new Point(250, 88);
+            PathFileYtDlpTXBX.Name = "PathFileYtDlpTXBX";
+            PathFileYtDlpTXBX.Size = new Size(774, 27);
+            PathFileYtDlpTXBX.TabIndex = 4;
+            // 
+            // label33
+            // 
+            label33.AutoSize = true;
+            label33.Location = new Point(20, 88);
+            label33.Name = "label33";
+            label33.Size = new Size(224, 20);
+            label33.TabIndex = 3;
+            label33.Text = "Direccion del Archivo yt-dlp.exe:";
+            // 
+            // YTApiKeyTXBX
+            // 
+            YTApiKeyTXBX.Location = new Point(150, 49);
+            YTApiKeyTXBX.Name = "YTApiKeyTXBX";
+            YTApiKeyTXBX.Size = new Size(1001, 27);
+            YTApiKeyTXBX.TabIndex = 2;
+            // 
+            // label32
+            // 
+            label32.AutoSize = true;
+            label32.Location = new Point(20, 52);
+            label32.Name = "label32";
+            label32.Size = new Size(124, 20);
+            label32.TabIndex = 1;
+            label32.Text = "YouTube Api Key:";
+            // 
+            // GuardarConfigBTN
+            // 
+            GuardarConfigBTN.Location = new Point(949, 15);
+            GuardarConfigBTN.Name = "GuardarConfigBTN";
+            GuardarConfigBTN.Size = new Size(202, 29);
+            GuardarConfigBTN.TabIndex = 0;
+            GuardarConfigBTN.Text = "Guardar Configuraciones";
+            GuardarConfigBTN.UseVisualStyleBackColor = true;
+            GuardarConfigBTN.Click += GuardarConfigBTN_Click;
+            // 
             // VerificarVideosbackgrWorker
             // 
             VerificarVideosbackgrWorker.WorkerReportsProgress = true;
             VerificarVideosbackgrWorker.DoWork += BWVerificarVideo_Dowork;
             VerificarVideosbackgrWorker.ProgressChanged += BWVerificarVideo_Progreso;
             VerificarVideosbackgrWorker.RunWorkerCompleted += BWVerificarVideo_Resultado;
+            // 
+            // BuscarPathFileYtDlpBTN
+            // 
+            BuscarPathFileYtDlpBTN.Location = new Point(1030, 86);
+            BuscarPathFileYtDlpBTN.Name = "BuscarPathFileYtDlpBTN";
+            BuscarPathFileYtDlpBTN.Size = new Size(94, 29);
+            BuscarPathFileYtDlpBTN.TabIndex = 5;
+            BuscarPathFileYtDlpBTN.Text = "Buscar";
+            BuscarPathFileYtDlpBTN.UseVisualStyleBackColor = true;
+            BuscarPathFileYtDlpBTN.Click += BuscarPathFileYtDlpBTN_Click;
             // 
             // MainForm
             // 
@@ -1601,6 +1678,8 @@
             ImagControlesPanel.PerformLayout();
             Descargatag.ResumeLayout(false);
             Descargatag.PerformLayout();
+            ConfiguracionTab.ResumeLayout(false);
+            ConfiguracionTab.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -1741,5 +1820,12 @@
         private CheckBox ObtenerImagenURLCKBX;
         private Panel ImagControlesPanel;
         private ComboBox FormatoImagenCBX;
+        private TabPage ConfiguracionTab;
+        private Button GuardarConfigBTN;
+        private TextBox YTApiKeyTXBX;
+        private Label label32;
+        private Label label33;
+        private TextBox PathFileYtDlpTXBX;
+        private Button BuscarPathFileYtDlpBTN;
     }
 }

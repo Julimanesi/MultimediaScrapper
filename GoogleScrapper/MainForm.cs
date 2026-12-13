@@ -1689,6 +1689,17 @@ namespace GoogleScrapper
             }
         }
 
+        private void ActualizarYtDlpBTN_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                Task.Run(() => EjecucionProcesos.ActualizarYtdl());
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message,"Error al Actualizar Yt-Dlp");
+            }
+        }
         #endregion
     }
     public class HistorialBusquedaItem

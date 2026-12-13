@@ -131,6 +131,41 @@ namespace GoogleScrapper
             }
         }
 
+        public static void ActualizarYtdl()
+        {
+            try
+            {
+                bool resp = true;
+                string procesoOutput = string.Empty;
+                using (Process ytdl = new Process())
+                {
+                    ytdl.StartInfo.FileName = ObtenerDirEjecYtDlp();
+                    ytdl.StartInfo.Arguments = $"--update";
+                    ytdl.StartInfo.UseShellExecute = false;
+                    ytdl.StartInfo.CreateNoWindow = true;
+                    ytdl.StartInfo.RedirectStandardOutput = true;
+                    ytdl.StartInfo.RedirectStandardError = true;
+                    ytdl.Start();
+                    ytdl.WaitForExit();
+                    var procesoOutputError = ytdl.StandardError.ReadToEnd();
+                    resp = procesoOutputError == null || !procesoOutputError.Contains("ERROR");
+                    procesoOutput =ytdl.StandardOutput.ReadToEnd();
+                }
+                if(!resp)
+                {
+                    MessageBox.Show("Error al actualizar yt-dlp.exe");
+                }
+                else
+                {
+                    MessageBox.Show(procesoOutput, "yt-dlp.exe actualizado correctamente");
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error al actualizar ");
+            }
+        }
+
         #endregion
 
         #region SMPlayer 

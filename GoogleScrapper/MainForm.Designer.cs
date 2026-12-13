@@ -164,6 +164,8 @@
             DescargaDirecVideosBTN = new Button();
             URLsDDVideosRTB = new RichTextBox();
             ConfiguracionTab = new TabPage();
+            ActualizarYtDlpBTN = new Button();
+            BuscarPathFileFfmpegBTN = new Button();
             PathFileFfmpegTXBX = new TextBox();
             label35 = new Label();
             BuscarPathFileSMPlayerBTN = new Button();
@@ -176,7 +178,6 @@
             label32 = new Label();
             GuardarConfigBTN = new Button();
             VerificarVideosbackgrWorker = new System.ComponentModel.BackgroundWorker();
-            BuscarPathFileFfmpegBTN = new Button();
             tabControl1.SuspendLayout();
             YoutubeTag.SuspendLayout();
             BotoneraYoutube.SuspendLayout();
@@ -1569,6 +1570,7 @@
             // 
             // ConfiguracionTab
             // 
+            ConfiguracionTab.Controls.Add(ActualizarYtDlpBTN);
             ConfiguracionTab.Controls.Add(BuscarPathFileFfmpegBTN);
             ConfiguracionTab.Controls.Add(PathFileFfmpegTXBX);
             ConfiguracionTab.Controls.Add(label35);
@@ -1589,6 +1591,26 @@
             ConfiguracionTab.Text = "Configuracion";
             ConfiguracionTab.UseVisualStyleBackColor = true;
             ConfiguracionTab.Enter += CargarConfiguracionesTab;
+            // 
+            // ActualizarYtDlpBTN
+            // 
+            ActualizarYtDlpBTN.Location = new Point(868, 203);
+            ActualizarYtDlpBTN.Name = "ActualizarYtDlpBTN";
+            ActualizarYtDlpBTN.Size = new Size(117, 25);
+            ActualizarYtDlpBTN.TabIndex = 12;
+            ActualizarYtDlpBTN.Text = "Actualizar Yt-dpl";
+            ActualizarYtDlpBTN.UseVisualStyleBackColor = true;
+            ActualizarYtDlpBTN.Click += ActualizarYtDlpBTN_Click;
+            // 
+            // BuscarPathFileFfmpegBTN
+            // 
+            BuscarPathFileFfmpegBTN.Location = new Point(903, 138);
+            BuscarPathFileFfmpegBTN.Name = "BuscarPathFileFfmpegBTN";
+            BuscarPathFileFfmpegBTN.Size = new Size(82, 25);
+            BuscarPathFileFfmpegBTN.TabIndex = 11;
+            BuscarPathFileFfmpegBTN.Text = "Buscar";
+            BuscarPathFileFfmpegBTN.UseVisualStyleBackColor = true;
+            BuscarPathFileFfmpegBTN.Click += BuscarPathFileFfmpegBTN_Click;
             // 
             // PathFileFfmpegTXBX
             // 
@@ -1690,16 +1712,6 @@
             VerificarVideosbackgrWorker.DoWork += BWVerificarVideo_Dowork;
             VerificarVideosbackgrWorker.ProgressChanged += BWVerificarVideo_Progreso;
             VerificarVideosbackgrWorker.RunWorkerCompleted += BWVerificarVideo_Resultado;
-            // 
-            // BuscarPathFileFfmpegBTN
-            // 
-            BuscarPathFileFfmpegBTN.Location = new Point(903, 138);
-            BuscarPathFileFfmpegBTN.Name = "BuscarPathFileFfmpegBTN";
-            BuscarPathFileFfmpegBTN.Size = new Size(82, 25);
-            BuscarPathFileFfmpegBTN.TabIndex = 11;
-            BuscarPathFileFfmpegBTN.Text = "Buscar";
-            BuscarPathFileFfmpegBTN.UseVisualStyleBackColor = true;
-            BuscarPathFileFfmpegBTN.Click += BuscarPathFileFfmpegBTN_Click;
             // 
             // MainForm
             // 
@@ -1899,5 +1911,6 @@
         private TextBox PathFileFfmpegTXBX;
         private Label label35;
         private Button BuscarPathFileFfmpegBTN;
+        private Button ActualizarYtDlpBTN;
     }
 }

@@ -9,9 +9,9 @@
     <ApplicationIcon>multimedia_player_16922.ico</ApplicationIcon>
   </PropertyGroup>
 
-  <ItemGroup>
-    <Content Include="multimedia_player_16922.ico" />
-  </ItemGroup>
+	<ItemGroup>
+		<EmbeddedResource Include="multimedia_player_16922.ico" />
+	</ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Google.Apis.YouTube.v3" Version="1.78.0.4325" />
@@ -32,5 +32,9 @@
       <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
   </ItemGroup>
+
+	<ItemGroup>
+		<EmbeddedResource Include="youtubeApiCategVideoUs.json" />
+	</ItemGroup>
 
 </Project>

@@ -1,19 +1,21 @@
-using System.Diagnostics;
-using System.ComponentModel;
-using System.Security.Policy;
-using System.Collections.Generic;
-using System.Collections.Concurrent;
-using Newtonsoft.Json;
-using Google.Apis.YouTube.v3.Data;
-using static System.Windows.Forms.LinkLabel;
-using System.Linq;
 using Google.Apis.YouTube.v3;
-using System.Globalization;
-using static Google.Apis.YouTube.v3.SearchResource.ListRequest;
-using System.Windows.Forms;
-using static GoogleScrapper.DescargaVideoForm;
+using Google.Apis.YouTube.v3.Data;
+using Newtonsoft.Json;
 using System;
+using System.Collections.Concurrent;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Diagnostics;
 using System.DirectoryServices;
+using System.Globalization;
+using System.Linq;
+using System.Reflection;
+using System.Security.Policy;
+using System.Text;
+using System.Windows.Forms;
+using static Google.Apis.YouTube.v3.SearchResource.ListRequest;
+using static GoogleScrapper.DescargaVideoForm;
+using static System.Windows.Forms.LinkLabel;
 
 namespace GoogleScrapper
 {
@@ -42,11 +44,26 @@ namespace GoogleScrapper
 
         private string PathDirectorioResultadoBusqueda { get; } = Path.Combine(Directory.GetCurrentDirectory(), "Resultados de Busqueda");
 
-        private string ConfigFilePath { get; }  = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "configMultimScrapper.json");
+        private string ConfigFilePath { get; } = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "configMultimScrapper.json");
 
         public MainForm()
         {
             InitializeComponent();
+            var ensamblado = Assembly.GetExecutingAssembly();
+
+            var nombreRecurso = ensamblado
+                .GetManifestResourceNames()
+                .FirstOrDefault(x =>
+                    x.EndsWith("multimedia_player_16922.ico",
+                               StringComparison.OrdinalIgnoreCase));
+
+            if (nombreRecurso is not null)
+            {
+                using var stream = ensamblado.GetManifestResourceStream(nombreRecurso);
+
+                if (stream is not null)
+                    Icon = new Icon(stream);
+            }
             CargarConfiguraciones();
             FechaInicioDTP.Value = DateTime.Now.AddYears(-1);
             FechaFinDTP.Value = DateTime.Now;
@@ -70,8 +87,12 @@ namespace GoogleScrapper
             DefinicionComboBox.DataSource = Enum.GetValues(typeof(SearchResource.ListRequest.VideoDefinitionEnum));
             TipoVideoComboBox.DataSource = Enum.GetValues(typeof(SearchResource.ListRequest.VideoTypeEnum));
             TipoCanalComboBox.DataSource = Enum.GetValues(typeof(SearchResource.ListRequest.ChannelTypeEnum));
-            var Categorias = JsonConvert.DeserializeObject<Google.Apis.YouTube.v3.Data.VideoCategoryListResponse>(File.ReadAllText(@"C:\Users\julim\OneDrive\Documentos\Visual Studio 2022\Windows Form\MultimediaScrapper\GoogleScrapper\youtubeApiCategVideoUs.json"));
-            var ListCategorias = Categorias.Items.Select(x => new { x.Id, x.Snippet.Title }).OrderBy(x => x.Title).ToList();
+            var categoriasJson = LeerJsonEmpotrado("youtubeApiCategVideoUs.json");
+            var Categorias = JsonConvert.DeserializeObject<Google.Apis.YouTube.v3.Data.VideoCategoryListResponse>(categoriasJson);
+            var ListCategorias = Categorias.Items
+                .Select(x => new { x.Id, x.Snippet.Title })
+                .OrderBy(x => x.Title)
+                .ToList();
             ListCategorias.Add(new { Id = "", Title = "Ninguna" });
             VideoCategoriaComboBox.DataSource = ListCategorias;
             VideoCategoriaComboBox.ValueMember = "Id";
@@ -97,9 +118,29 @@ namespace GoogleScrapper
             FormatoImagenCBX.SelectedIndex = (int)PictureBoxSizeMode.AutoSize;
         }
 
+
+
+        static string LeerJsonEmpotrado(string nombreArchivo)
+        {
+            var ensamblado = Assembly.GetExecutingAssembly();
+
+            var nombreRecurso = ensamblado
+                .GetManifestResourceNames()
+                .FirstOrDefault(x => x.EndsWith(nombreArchivo, StringComparison.OrdinalIgnoreCase));
+
+            if (nombreRecurso is null)
+                throw new FileNotFoundException($"No se encontró el recurso: {nombreArchivo}");
+
+            using var stream = ensamblado.GetManifestResourceStream(nombreRecurso)
+                ?? throw new IOException($"No se pudo abrir el recurso: {nombreArchivo}");
+
+            using var reader = new StreamReader(stream, Encoding.UTF8);
+            return reader.ReadToEnd();
+        }
+
         private void MainForm_Load(object sender, EventArgs e)
         {
-            //this.Icon = new Icon(@"C:\Users\julim\OneDrive\Documentos\Visual Studio 2022\Windows Form\MultimediaScrapper\GoogleScrapper\multimedia_player_16922.ico");
+
         }
 
         public void DescargarVideos(string listaVideos, int cant, char tipo, List<PanelYoutube>? panelesYoutube = null)
@@ -1539,6 +1580,8 @@ namespace GoogleScrapper
                     var configuracionesApp = JsonConvert.DeserializeObject<ConfiguracionesApp>(File.ReadAllText(ConfigFilePath));
                     Configuraciones.YoutubeApiKey = configuracionesApp?.YoutubeApiKey ?? "";
                     Configuraciones.YtDlpExe = configuracionesApp?.PathExeFileYtDlp ?? "";
+                    Configuraciones.SMPlayerExe = configuracionesApp?.PathExeFileSMPlayer ?? "";
+                    Configuraciones.FfmpegExe = configuracionesApp?.PathExeFileFfmpeg ?? "";
                 }
             }
             catch (Exception ex)
@@ -1553,6 +1596,8 @@ namespace GoogleScrapper
             {
                 YTApiKeyTXBX.Text = Configuraciones.YoutubeApiKey;
                 PathFileYtDlpTXBX.Text = Configuraciones.YtDlpExe;
+                PathFileSMPlayerTXBX.Text = Configuraciones.SMPlayerExe;
+                PathFileFfmpegTXBX.Text = Configuraciones.FfmpegExe;
             }
             catch (Exception ex)
             {
@@ -1571,6 +1616,12 @@ namespace GoogleScrapper
 
                 configuracionesApp.PathExeFileYtDlp = PathFileYtDlpTXBX.Text;
                 Configuraciones.YtDlpExe = configuracionesApp.PathExeFileYtDlp;
+
+                configuracionesApp.PathExeFileSMPlayer = PathFileSMPlayerTXBX.Text;
+                Configuraciones.SMPlayerExe = configuracionesApp.PathExeFileSMPlayer;
+
+                configuracionesApp.PathExeFileFfmpeg = PathFileFfmpegTXBX.Text;
+                Configuraciones.FfmpegExe = configuracionesApp.PathExeFileFfmpeg;
 
                 File.WriteAllText(ConfigFilePath, JsonConvert.SerializeObject(configuracionesApp));
                 MessageBox.Show("Configuracion Guardada!");
@@ -1600,8 +1651,45 @@ namespace GoogleScrapper
             }
         }
 
-        #endregion
+        private void BuscarPathFileSMPlayerBTN_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                OpenFileDialog ofd = new OpenFileDialog();
+                ofd.InitialDirectory = "C:\\Program Files";
+                ofd.Filter = "All executable (*.exe)|*.exe";
+                ofd.Multiselect = false;
+                if (ofd.ShowDialog() == DialogResult.OK)
+                {
+                    PathFileSMPlayerTXBX.Text = ofd.FileName;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al buscar el archivo SMPlayer.exe: " + ex.Message, "Error Configuraciones");
+            }
+        }
 
+        private void BuscarPathFileFfmpegBTN_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                OpenFileDialog ofd = new OpenFileDialog();
+                ofd.InitialDirectory = "C:\\Program Files";
+                ofd.Filter = "All executable (*.exe)|*.exe";
+                ofd.Multiselect = false;
+                if (ofd.ShowDialog() == DialogResult.OK)
+                {
+                    PathFileFfmpegTXBX.Text = ofd.FileName;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error al buscar el archivo ffmpeg.exe: " + ex.Message, "Error Configuraciones");
+            }
+        }
+
+        #endregion
     }
     public class HistorialBusquedaItem
     {

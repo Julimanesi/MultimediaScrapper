@@ -98,7 +98,8 @@ namespace GoogleScrapper
                     else
                     {   //Descargar solo musica/audio
                         string nombreArchivoMusica = ObtenerDatosMusica ? "\"%(title)s.%(ext)s\"" : "\"%(track)s.%(ext)s\"";
-                        ytdl.StartInfo.Arguments = $" --postprocessor-args \"-c:v h264_nvenc\" -P \"{Directoy}\" --no-playlist -x --audio-format mp3 --audio-quality 320K -o {nombreArchivoMusica} {ListaUrls} --add-metadata";
+                        string carpetaLimpia = Directoy.TrimEnd('\\', '/');
+                        ytdl.StartInfo.Arguments = $" -P \"{carpetaLimpia}\" --no-playlist -x --audio-format mp3 --audio-quality 320K -o {nombreArchivoMusica} {ListaUrls} --embed-metadata {(AgregarThumbnail ? "--embed-thumbnail --no-write-thumbnail" : "")} ";
                     }
                     ytdl.StartInfo.UseShellExecute = false;
                     ytdl.StartInfo.CreateNoWindow = true;
@@ -145,7 +146,7 @@ namespace GoogleScrapper
 
                 using (Process smplayer = new Process())
                 {
-                    smplayer.StartInfo.FileName = "C:\\Program Files\\SMPlayer\\smplayer.exe";
+                    smplayer.StartInfo.FileName = ObtenerDirEjecSmplayer();
                     smplayer.StartInfo.Arguments = $" {URLVideo}";
                     smplayer.StartInfo.UseShellExecute = false;
                     smplayer.Start();
@@ -168,7 +169,7 @@ namespace GoogleScrapper
                 }
                 using (Process smplayer = new Process())
                 {
-                    smplayer.StartInfo.FileName = "C:\\Program Files\\SMPlayer\\smplayer.exe";
+                    smplayer.StartInfo.FileName = ObtenerDirEjecSmplayer();
                     smplayer.StartInfo.Arguments = $"-add-to-playlist " + ListaUrls;
                     smplayer.StartInfo.UseShellExecute = false;
                     smplayer.Start();
@@ -189,7 +190,7 @@ namespace GoogleScrapper
             {
                 using (Process smplayer = new Process())
                 {
-                    smplayer.StartInfo.FileName = "C:\\Program Files\\SMPlayer\\smplayer.exe";
+                    smplayer.StartInfo.FileName = ObtenerDirEjecSmplayer();
                     smplayer.StartInfo.Arguments = $"-add-to-playlist \"{Path.GetFullPath(ArchivoListaReprodcAux)}\"";
                     smplayer.StartInfo.UseShellExecute = false;
                     smplayer.Start();
@@ -219,7 +220,7 @@ namespace GoogleScrapper
                 var extArch = Path.GetExtension(DireccionArchivo);
                 string DestinoAux = DireccionArchivo + "aux" + extArch;
                 ProcessStartInfo processStartInfo = new ProcessStartInfo();
-                processStartInfo.FileName = "ffmpeg.exe";
+                processStartInfo.FileName = ObtenerDirEjecFfmpeg();
                 processStartInfo.Arguments = $"-i \"{DireccionArchivo}\"";
                 processStartInfo.UseShellExecute = false;
                 processStartInfo.CreateNoWindow = true;
@@ -246,7 +247,7 @@ namespace GoogleScrapper
 
                 using (Process ffmpeg = new Process())
                 {
-                    ffmpeg.StartInfo.FileName = "ffmpeg.exe";
+                    ffmpeg.StartInfo.FileName = ObtenerDirEjecFfmpeg();
                     ffmpeg.StartInfo.Arguments = $"-i \"{DireccionArchivo}\" -map 0:s:{stream} \"{DireccionArchivo}_{Idioma}.srt\"";
                     ffmpeg.StartInfo.UseShellExecute = false;
                     ffmpeg.StartInfo.CreateNoWindow = true;
@@ -273,7 +274,7 @@ namespace GoogleScrapper
                 worker.ReportProgress(progreso, "Agregar Subtitulos");
                 var extArch = Path.GetExtension(DireccionArchivo);
                 ProcessStartInfo processStartInfo = new ProcessStartInfo();
-                processStartInfo.FileName = "ffmpeg.exe";
+                processStartInfo.FileName = ObtenerDirEjecFfmpeg();
                 processStartInfo.Arguments = $"-i \"{DireccionArchivo}\" -i \"{DireccionSub}\" -c copy -c:s mov_text \"{DireccionArchivo}aux{extArch}\"";
                 processStartInfo.UseShellExecute = false;
                 processStartInfo.CreateNoWindow = true;
@@ -319,7 +320,7 @@ namespace GoogleScrapper
                             var extArch = Path.GetExtension(destino.DireccionArchivo);
                             string DestinoAux = destino.DireccionArchivo + "aux" + extArch;
                             ProcessStartInfo processStartInfo = new ProcessStartInfo();
-                            processStartInfo.FileName = "ffmpeg.exe";
+                            processStartInfo.FileName = ObtenerDirEjecFfmpeg();
                             if (extArch == ".mp3")
                             {
                                 processStartInfo.Arguments = $"-i \"{destino.DireccionArchivo}\" -i \"{destino.URLThumbnail}\" -map 0:0 -map 1:0 -c copy -id3v2_version 3 -metadata:s:v title=\"Album cover\" -metadata:s:v comment=\"Cover (front)\" \"{DestinoAux}\"";
@@ -417,7 +418,7 @@ namespace GoogleScrapper
                             if (!Directory.Exists(directorio)) continue;
                             using (Process ffmpeg = new Process())
                             {
-                                ffmpeg.StartInfo.FileName = "ffmpeg.exe";/*-map 0:a? -map 0:s? -map 0:v*/
+                                ffmpeg.StartInfo.FileName = ObtenerDirEjecFfmpeg();/*-map 0:a? -map 0:s? -map 0:v*/
                                 ffmpeg.StartInfo.Arguments = $"-i \"{destino.DireccionArchivo}\" -c:v h264_nvenc -pix_fmt yuv420p -preset:v p7 -tune:v hq -rc:v vbr -cq:v 32 -b:v 0 -profile:v high  \"{Path.Combine(directorio, destino.Titulo + ".mp4")}\"";
                                 ffmpeg.StartInfo.UseShellExecute = false;
                                 ffmpeg.StartInfo.CreateNoWindow = true;
@@ -487,7 +488,7 @@ namespace GoogleScrapper
                 BackgroundWorker worker = sender as BackgroundWorker;
                 using (Process smplayer = new Process())
                 {
-                    smplayer.StartInfo.FileName = "C:\\Program Files\\SMPlayer\\smplayer.exe";
+                    smplayer.StartInfo.FileName = ObtenerDirEjecSmplayer();
                     smplayer.StartInfo.UseShellExecute = false;
                     smplayer.Start();
                     smplayer.WaitForExit();
@@ -511,9 +512,35 @@ namespace GoogleScrapper
             }
             return Configuraciones.YtDlpExe;
         }
+        /// <summary>
+        /// Obtiene la ruta configurada del ejecutable de FFmpeg.
+        /// </summary>
+        /// <returns>La ruta del ejecutable ffmpeg.exe.</returns>
+        /// <exception cref="Exception">La ruta configurada del ejecutable de FFmpeg está vacía o no está definida.</exception>
+        public static string ObtenerDirEjecFfmpeg()
+        {
+            if (string.IsNullOrWhiteSpace(Configuraciones.FfmpegExe))
+            {
+                throw new Exception("Direccion del ejecutable de ffmpeg.exe vacia");
+            }
+            return Configuraciones.FfmpegExe;
+        }
+        /// <summary>
+        /// Obtiene la ruta configurada del ejecutable de SMPlayer.
+        /// </summary>
+        /// <returns></returns>
+        /// <exception cref="Exception"></exception>
+        public static string ObtenerDirEjecSmplayer()
+        {
+            if (string.IsNullOrWhiteSpace(Configuraciones.SMPlayerExe))
+            {
+                throw new Exception("Direccion del ejecutable de SMPlayer.exe vacia");
+            }
+            return Configuraciones.SMPlayerExe;
+        }
 
         #endregion
 
-        
+
     }
 }

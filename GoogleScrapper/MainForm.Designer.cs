@@ -81,6 +81,7 @@
             DefinicionComboBox = new ComboBox();
             label13 = new Label();
             label14 = new Label();
+            BuscarYoutubeBTN = new Button();
             VideoCategoriaComboBox = new ComboBox();
             label15 = new Label();
             BuscarYoutubVideoTB = new TextBox();
@@ -107,7 +108,6 @@
             IDListaReprodTXBX = new TextBox();
             label21 = new Label();
             IDCanalTXBX = new TextBox();
-            BuscarYoutubeBTN = new Button();
             ObtenerVideosIDListReprBTN = new Button();
             VideoTag = new TabPage();
             panelResultado = new Panel();
@@ -164,13 +164,19 @@
             DescargaDirecVideosBTN = new Button();
             URLsDDVideosRTB = new RichTextBox();
             ConfiguracionTab = new TabPage();
+            PathFileFfmpegTXBX = new TextBox();
+            label35 = new Label();
+            BuscarPathFileSMPlayerBTN = new Button();
+            PathFileSMPlayerTXBX = new TextBox();
+            label34 = new Label();
+            BuscarPathFileYtDlpBTN = new Button();
             PathFileYtDlpTXBX = new TextBox();
             label33 = new Label();
             YTApiKeyTXBX = new TextBox();
             label32 = new Label();
             GuardarConfigBTN = new Button();
             VerificarVideosbackgrWorker = new System.ComponentModel.BackgroundWorker();
-            BuscarPathFileYtDlpBTN = new Button();
+            BuscarPathFileFfmpegBTN = new Button();
             tabControl1.SuspendLayout();
             YoutubeTag.SuspendLayout();
             BotoneraYoutube.SuspendLayout();
@@ -204,7 +210,7 @@
             tabControl1.Location = new Point(0, 0);
             tabControl1.Name = "tabControl1";
             tabControl1.SelectedIndex = 0;
-            tabControl1.Size = new Size(1179, 932);
+            tabControl1.Size = new Size(1033, 848);
             tabControl1.TabIndex = 0;
             // 
             // YoutubeTag
@@ -212,9 +218,9 @@
             YoutubeTag.Controls.Add(ResultadosYouTubeFlowLayPanel);
             YoutubeTag.Controls.Add(BotoneraYoutube);
             YoutubeTag.Controls.Add(MainYTPanel);
-            YoutubeTag.Location = new Point(4, 29);
+            YoutubeTag.Location = new Point(4, 26);
             YoutubeTag.Name = "YoutubeTag";
-            YoutubeTag.Size = new Size(1171, 899);
+            YoutubeTag.Size = new Size(1025, 818);
             YoutubeTag.TabIndex = 2;
             YoutubeTag.Text = "YouTube";
             YoutubeTag.UseVisualStyleBackColor = true;
@@ -224,9 +230,9 @@
             ResultadosYouTubeFlowLayPanel.AutoScroll = true;
             ResultadosYouTubeFlowLayPanel.AutoSize = true;
             ResultadosYouTubeFlowLayPanel.Dock = DockStyle.Fill;
-            ResultadosYouTubeFlowLayPanel.Location = new Point(0, 517);
+            ResultadosYouTubeFlowLayPanel.Location = new Point(0, 439);
             ResultadosYouTubeFlowLayPanel.Name = "ResultadosYouTubeFlowLayPanel";
-            ResultadosYouTubeFlowLayPanel.Size = new Size(1171, 382);
+            ResultadosYouTubeFlowLayPanel.Size = new Size(1025, 379);
             ResultadosYouTubeFlowLayPanel.TabIndex = 0;
             // 
             // BotoneraYoutube
@@ -260,18 +266,18 @@
             BotoneraYoutube.Controls.Add(NumColumnasResultNM);
             BotoneraYoutube.Controls.Add(label7);
             BotoneraYoutube.Dock = DockStyle.Top;
-            BotoneraYoutube.Location = new Point(0, 324);
+            BotoneraYoutube.Location = new Point(0, 275);
             BotoneraYoutube.Name = "BotoneraYoutube";
-            BotoneraYoutube.Size = new Size(1171, 193);
+            BotoneraYoutube.Size = new Size(1025, 164);
             BotoneraYoutube.TabIndex = 23;
             BotoneraYoutube.Visible = false;
             // 
             // VolverCargarApiBTN
             // 
             VolverCargarApiBTN.BackColor = Color.FromArgb(227, 196, 82);
-            VolverCargarApiBTN.Location = new Point(968, 146);
+            VolverCargarApiBTN.Location = new Point(847, 124);
             VolverCargarApiBTN.Name = "VolverCargarApiBTN";
-            VolverCargarApiBTN.Size = new Size(195, 44);
+            VolverCargarApiBTN.Size = new Size(171, 37);
             VolverCargarApiBTN.TabIndex = 69;
             VolverCargarApiBTN.Text = "Volver a Cargar desde Api";
             VolverCargarApiBTN.UseVisualStyleBackColor = false;
@@ -281,25 +287,25 @@
             // AvisoYTPanelLB
             // 
             AvisoYTPanelLB.ForeColor = Color.Red;
-            AvisoYTPanelLB.Location = new Point(516, 143);
+            AvisoYTPanelLB.Location = new Point(452, 122);
             AvisoYTPanelLB.Name = "AvisoYTPanelLB";
-            AvisoYTPanelLB.Size = new Size(446, 47);
+            AvisoYTPanelLB.Size = new Size(390, 40);
             AvisoYTPanelLB.TabIndex = 68;
             // 
             // NombreArchivoGuardResultYTLB
             // 
-            NombreArchivoGuardResultYTLB.Location = new Point(6, 143);
+            NombreArchivoGuardResultYTLB.Location = new Point(5, 122);
             NombreArchivoGuardResultYTLB.Name = "NombreArchivoGuardResultYTLB";
-            NombreArchivoGuardResultYTLB.Size = new Size(504, 42);
+            NombreArchivoGuardResultYTLB.Size = new Size(441, 36);
             NombreArchivoGuardResultYTLB.TabIndex = 60;
             NombreArchivoGuardResultYTLB.Text = "Guardado en:";
             // 
             // MantenerSeleccionesCKBX
             // 
             MantenerSeleccionesCKBX.AutoSize = true;
-            MantenerSeleccionesCKBX.Location = new Point(884, 12);
+            MantenerSeleccionesCKBX.Location = new Point(774, 10);
             MantenerSeleccionesCKBX.Name = "MantenerSeleccionesCKBX";
-            MantenerSeleccionesCKBX.Size = new Size(173, 24);
+            MantenerSeleccionesCKBX.Size = new Size(153, 21);
             MantenerSeleccionesCKBX.TabIndex = 67;
             MantenerSeleccionesCKBX.Text = "Mantener selecciones";
             MantenerSeleccionesCKBX.UseVisualStyleBackColor = true;
@@ -308,34 +314,34 @@
             // label26
             // 
             label26.AutoSize = true;
-            label26.Location = new Point(131, 116);
+            label26.Location = new Point(115, 99);
             label26.Name = "label26";
-            label26.Size = new Size(75, 20);
+            label26.Size = new Size(67, 17);
             label26.TabIndex = 66;
             label26.Text = "Por Titulo:";
             // 
             // FiltrarBusquedaCanalYTTBX
             // 
-            FiltrarBusquedaCanalYTTBX.Location = new Point(842, 113);
+            FiltrarBusquedaCanalYTTBX.Location = new Point(737, 96);
             FiltrarBusquedaCanalYTTBX.Name = "FiltrarBusquedaCanalYTTBX";
-            FiltrarBusquedaCanalYTTBX.Size = new Size(314, 27);
+            FiltrarBusquedaCanalYTTBX.Size = new Size(275, 25);
             FiltrarBusquedaCanalYTTBX.TabIndex = 65;
             FiltrarBusquedaCanalYTTBX.TextChanged += FiltrarBusquedaCanalYTTBX_TextChanged;
             // 
             // label25
             // 
             label25.AutoSize = true;
-            label25.Location = new Point(766, 116);
+            label25.Location = new Point(670, 99);
             label25.Name = "label25";
-            label25.Size = new Size(74, 20);
+            label25.Size = new Size(67, 17);
             label25.TabIndex = 64;
             label25.Text = "Por Canal:";
             // 
             // FiltrarBusquedaTituloYTTBX
             // 
-            FiltrarBusquedaTituloYTTBX.Location = new Point(212, 113);
+            FiltrarBusquedaTituloYTTBX.Location = new Point(186, 96);
             FiltrarBusquedaTituloYTTBX.Name = "FiltrarBusquedaTituloYTTBX";
-            FiltrarBusquedaTituloYTTBX.Size = new Size(550, 27);
+            FiltrarBusquedaTituloYTTBX.Size = new Size(482, 25);
             FiltrarBusquedaTituloYTTBX.TabIndex = 63;
             FiltrarBusquedaTituloYTTBX.TextChanged += FiltrarBusquedaTituloYTTBX_TextChanged;
             // 
@@ -343,26 +349,26 @@
             // 
             label24.AutoSize = true;
             label24.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
-            label24.Location = new Point(1, 116);
+            label24.Location = new Point(1, 99);
             label24.Name = "label24";
-            label24.Size = new Size(132, 20);
+            label24.Size = new Size(126, 19);
             label24.TabIndex = 62;
             label24.Text = "Filtrar Busqueda :";
             // 
             // PagContYTLabel
             // 
             PagContYTLabel.AutoSize = true;
-            PagContYTLabel.Location = new Point(212, 87);
+            PagContYTLabel.Location = new Point(186, 74);
             PagContYTLabel.Name = "PagContYTLabel";
-            PagContYTLabel.Size = new Size(59, 20);
+            PagContYTLabel.Size = new Size(53, 17);
             PagContYTLabel.TabIndex = 61;
             PagContYTLabel.Text = "Pag 0/0";
             // 
             // PrimeroYTBTN
             // 
-            PrimeroYTBTN.Location = new Point(768, 83);
+            PrimeroYTBTN.Location = new Point(672, 71);
             PrimeroYTBTN.Name = "PrimeroYTBTN";
-            PrimeroYTBTN.Size = new Size(94, 29);
+            PrimeroYTBTN.Size = new Size(82, 25);
             PrimeroYTBTN.TabIndex = 59;
             PrimeroYTBTN.Text = "Primero";
             PrimeroYTBTN.UseVisualStyleBackColor = true;
@@ -370,9 +376,9 @@
             // 
             // UltimoYTBTN
             // 
-            UltimoYTBTN.Location = new Point(1068, 83);
+            UltimoYTBTN.Location = new Point(934, 71);
             UltimoYTBTN.Name = "UltimoYTBTN";
-            UltimoYTBTN.Size = new Size(94, 29);
+            UltimoYTBTN.Size = new Size(82, 25);
             UltimoYTBTN.TabIndex = 58;
             UltimoYTBTN.Text = "Ultimo";
             UltimoYTBTN.UseVisualStyleBackColor = true;
@@ -380,9 +386,9 @@
             // 
             // AdelanteYTBTN
             // 
-            AdelanteYTBTN.Location = new Point(968, 83);
+            AdelanteYTBTN.Location = new Point(847, 71);
             AdelanteYTBTN.Name = "AdelanteYTBTN";
-            AdelanteYTBTN.Size = new Size(94, 29);
+            AdelanteYTBTN.Size = new Size(82, 25);
             AdelanteYTBTN.TabIndex = 57;
             AdelanteYTBTN.Text = "Adelante";
             AdelanteYTBTN.UseVisualStyleBackColor = true;
@@ -390,9 +396,9 @@
             // 
             // AtrasYTBTN
             // 
-            AtrasYTBTN.Location = new Point(868, 83);
+            AtrasYTBTN.Location = new Point(760, 71);
             AtrasYTBTN.Name = "AtrasYTBTN";
-            AtrasYTBTN.Size = new Size(94, 29);
+            AtrasYTBTN.Size = new Size(82, 25);
             AtrasYTBTN.TabIndex = 56;
             AtrasYTBTN.Text = "Atras";
             AtrasYTBTN.UseVisualStyleBackColor = true;
@@ -401,9 +407,9 @@
             // SiguientePaginaYTResultBTN
             // 
             SiguientePaginaYTResultBTN.BackColor = Color.FromArgb(227, 196, 82);
-            SiguientePaginaYTResultBTN.Location = new Point(630, 83);
+            SiguientePaginaYTResultBTN.Location = new Point(551, 71);
             SiguientePaginaYTResultBTN.Name = "SiguientePaginaYTResultBTN";
-            SiguientePaginaYTResultBTN.Size = new Size(132, 29);
+            SiguientePaginaYTResultBTN.Size = new Size(116, 25);
             SiguientePaginaYTResultBTN.TabIndex = 55;
             SiguientePaginaYTResultBTN.Text = "Siguiente Pagina";
             SiguientePaginaYTResultBTN.UseVisualStyleBackColor = false;
@@ -411,17 +417,17 @@
             // 
             // NombreArchivoUltResultTXBX
             // 
-            NombreArchivoUltResultTXBX.Location = new Point(731, 46);
+            NombreArchivoUltResultTXBX.Location = new Point(640, 39);
             NombreArchivoUltResultTXBX.Name = "NombreArchivoUltResultTXBX";
             NombreArchivoUltResultTXBX.PlaceholderText = "Nombre del Archivo a guardar";
-            NombreArchivoUltResultTXBX.Size = new Size(269, 27);
+            NombreArchivoUltResultTXBX.Size = new Size(236, 25);
             NombreArchivoUltResultTXBX.TabIndex = 54;
             // 
             // ObtenerInformacionBTN
             // 
-            ObtenerInformacionBTN.Location = new Point(710, 9);
+            ObtenerInformacionBTN.Location = new Point(621, 8);
             ObtenerInformacionBTN.Name = "ObtenerInformacionBTN";
-            ObtenerInformacionBTN.Size = new Size(156, 29);
+            ObtenerInformacionBTN.Size = new Size(136, 25);
             ObtenerInformacionBTN.TabIndex = 53;
             ObtenerInformacionBTN.Text = "Obtener Información";
             ObtenerInformacionBTN.UseVisualStyleBackColor = true;
@@ -431,9 +437,9 @@
             // SeleccionSimpleCKBX
             // 
             SeleccionSimpleCKBX.AutoSize = true;
-            SeleccionSimpleCKBX.Location = new Point(8, 12);
+            SeleccionSimpleCKBX.Location = new Point(7, 10);
             SeleccionSimpleCKBX.Name = "SeleccionSimpleCKBX";
-            SeleccionSimpleCKBX.Size = new Size(144, 24);
+            SeleccionSimpleCKBX.Size = new Size(124, 21);
             SeleccionSimpleCKBX.TabIndex = 52;
             SeleccionSimpleCKBX.Text = "Selección Simple";
             SeleccionSimpleCKBX.UseVisualStyleBackColor = true;
@@ -442,17 +448,17 @@
             // ResultadosPorPaginaYouTbLabel
             // 
             ResultadosPorPaginaYouTbLabel.AutoSize = true;
-            ResultadosPorPaginaYouTbLabel.Location = new Point(277, 87);
+            ResultadosPorPaginaYouTbLabel.Location = new Point(242, 74);
             ResultadosPorPaginaYouTbLabel.Name = "ResultadosPorPaginaYouTbLabel";
-            ResultadosPorPaginaYouTbLabel.Size = new Size(157, 20);
+            ResultadosPorPaginaYouTbLabel.Size = new Size(142, 17);
             ResultadosPorPaginaYouTbLabel.TabIndex = 51;
             ResultadosPorPaginaYouTbLabel.Text = "Resultados Por Pagina:";
             // 
             // GuardarResultadosBTN
             // 
-            GuardarResultadosBTN.Location = new Point(1006, 45);
+            GuardarResultadosBTN.Location = new Point(880, 38);
             GuardarResultadosBTN.Name = "GuardarResultadosBTN";
-            GuardarResultadosBTN.Size = new Size(157, 29);
+            GuardarResultadosBTN.Size = new Size(137, 25);
             GuardarResultadosBTN.TabIndex = 19;
             GuardarResultadosBTN.Text = "Guardar Resultado";
             GuardarResultadosBTN.UseVisualStyleBackColor = true;
@@ -460,9 +466,9 @@
             // 
             // ObtenerVideosCanalBTN
             // 
-            ObtenerVideosCanalBTN.Location = new Point(489, 9);
+            ObtenerVideosCanalBTN.Location = new Point(428, 8);
             ObtenerVideosCanalBTN.Name = "ObtenerVideosCanalBTN";
-            ObtenerVideosCanalBTN.Size = new Size(207, 29);
+            ObtenerVideosCanalBTN.Size = new Size(181, 25);
             ObtenerVideosCanalBTN.TabIndex = 50;
             ObtenerVideosCanalBTN.Text = "Obtener videos del Canal";
             ObtenerVideosCanalBTN.UseVisualStyleBackColor = true;
@@ -471,9 +477,9 @@
             // 
             // DescargVideosYouTbBTN
             // 
-            DescargVideosYouTbBTN.Location = new Point(312, 45);
+            DescargVideosYouTbBTN.Location = new Point(273, 38);
             DescargVideosYouTbBTN.Name = "DescargVideosYouTbBTN";
-            DescargVideosYouTbBTN.Size = new Size(244, 29);
+            DescargVideosYouTbBTN.Size = new Size(214, 25);
             DescargVideosYouTbBTN.TabIndex = 18;
             DescargVideosYouTbBTN.Text = "Descargar Videos Seleccionados";
             DescargVideosYouTbBTN.UseVisualStyleBackColor = true;
@@ -481,9 +487,9 @@
             // 
             // SeleccionarTodosYouTubeBTN
             // 
-            SeleccionarTodosYouTubeBTN.Location = new Point(562, 44);
+            SeleccionarTodosYouTubeBTN.Location = new Point(492, 37);
             SeleccionarTodosYouTubeBTN.Name = "SeleccionarTodosYouTubeBTN";
-            SeleccionarTodosYouTubeBTN.Size = new Size(163, 29);
+            SeleccionarTodosYouTubeBTN.Size = new Size(143, 25);
             SeleccionarTodosYouTubeBTN.TabIndex = 17;
             SeleccionarTodosYouTubeBTN.Text = "Seleccionar Todos";
             SeleccionarTodosYouTubeBTN.UseVisualStyleBackColor = true;
@@ -492,17 +498,17 @@
             // ResultadosTotalesYouTbLabel
             // 
             ResultadosTotalesYouTbLabel.AutoSize = true;
-            ResultadosTotalesYouTbLabel.Location = new Point(452, 87);
+            ResultadosTotalesYouTbLabel.Location = new Point(396, 74);
             ResultadosTotalesYouTbLabel.Name = "ResultadosTotalesYouTbLabel";
-            ResultadosTotalesYouTbLabel.Size = new Size(135, 20);
+            ResultadosTotalesYouTbLabel.Size = new Size(120, 17);
             ResultadosTotalesYouTbLabel.TabIndex = 16;
             ResultadosTotalesYouTbLabel.Text = "Resultados Totales:";
             // 
             // AgregarEnviarSMplayerYoutbBTN
             // 
-            AgregarEnviarSMplayerYoutbBTN.Location = new Point(5, 44);
+            AgregarEnviarSMplayerYoutbBTN.Location = new Point(4, 37);
             AgregarEnviarSMplayerYoutbBTN.Name = "AgregarEnviarSMplayerYoutbBTN";
-            AgregarEnviarSMplayerYoutbBTN.Size = new Size(301, 30);
+            AgregarEnviarSMplayerYoutbBTN.Size = new Size(263, 26);
             AgregarEnviarSMplayerYoutbBTN.TabIndex = 15;
             AgregarEnviarSMplayerYoutbBTN.Text = "Agregar/Enviar seleccionados a Smplayer";
             AgregarEnviarSMplayerYoutbBTN.UseVisualStyleBackColor = true;
@@ -510,9 +516,9 @@
             // 
             // ObtenerVideosListaReprBTN
             // 
-            ObtenerVideosListaReprBTN.Location = new Point(158, 9);
+            ObtenerVideosListaReprBTN.Location = new Point(138, 8);
             ObtenerVideosListaReprBTN.Name = "ObtenerVideosListaReprBTN";
-            ObtenerVideosListaReprBTN.Size = new Size(314, 29);
+            ObtenerVideosListaReprBTN.Size = new Size(275, 25);
             ObtenerVideosListaReprBTN.TabIndex = 49;
             ObtenerVideosListaReprBTN.Text = "Obtener videos de la Lista de Reproduccion";
             ObtenerVideosListaReprBTN.UseVisualStyleBackColor = true;
@@ -521,11 +527,11 @@
             // 
             // NumColumnasResultNM
             // 
-            NumColumnasResultNM.Location = new Point(164, 85);
+            NumColumnasResultNM.Location = new Point(144, 72);
             NumColumnasResultNM.Maximum = new decimal(new int[] { 10, 0, 0, 0 });
             NumColumnasResultNM.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             NumColumnasResultNM.Name = "NumColumnasResultNM";
-            NumColumnasResultNM.Size = new Size(45, 27);
+            NumColumnasResultNM.Size = new Size(39, 25);
             NumColumnasResultNM.TabIndex = 21;
             NumColumnasResultNM.Value = new decimal(new int[] { 3, 0, 0, 0 });
             NumColumnasResultNM.ValueChanged += NumColumnasResultNM_ValueChanged;
@@ -535,9 +541,9 @@
             label7.AutoSize = true;
             label7.Font = new Font("Segoe UI", 9F);
             label7.ForeColor = SystemColors.InfoText;
-            label7.Location = new Point(2, 87);
+            label7.Location = new Point(2, 74);
             label7.Name = "label7";
-            label7.Size = new Size(156, 20);
+            label7.Size = new Size(146, 19);
             label7.TabIndex = 22;
             label7.Text = "Numero de Columnas:";
             // 
@@ -549,7 +555,7 @@
             MainYTPanel.Dock = DockStyle.Top;
             MainYTPanel.Location = new Point(0, 0);
             MainYTPanel.Name = "MainYTPanel";
-            MainYTPanel.Size = new Size(1171, 324);
+            MainYTPanel.Size = new Size(1025, 275);
             MainYTPanel.TabIndex = 22;
             // 
             // FiltroBusquedaYTPanel
@@ -582,16 +588,16 @@
             FiltroBusquedaYTPanel.Dock = DockStyle.Top;
             FiltroBusquedaYTPanel.Location = new Point(0, 0);
             FiltroBusquedaYTPanel.Name = "FiltroBusquedaYTPanel";
-            FiltroBusquedaYTPanel.Size = new Size(1171, 211);
+            FiltroBusquedaYTPanel.Size = new Size(1025, 179);
             FiltroBusquedaYTPanel.TabIndex = 57;
             // 
             // ObtenerDatosDeArchivoCKBX
             // 
             ObtenerDatosDeArchivoCKBX.AutoSize = true;
             ObtenerDatosDeArchivoCKBX.BackColor = Color.FromArgb(227, 196, 82);
-            ObtenerDatosDeArchivoCKBX.Location = new Point(8, 38);
+            ObtenerDatosDeArchivoCKBX.Location = new Point(7, 32);
             ObtenerDatosDeArchivoCKBX.Name = "ObtenerDatosDeArchivoCKBX";
-            ObtenerDatosDeArchivoCKBX.Size = new Size(205, 24);
+            ObtenerDatosDeArchivoCKBX.Size = new Size(180, 21);
             ObtenerDatosDeArchivoCKBX.TabIndex = 53;
             ObtenerDatosDeArchivoCKBX.Text = "Obtener Datos De Archivo";
             ObtenerDatosDeArchivoCKBX.UseVisualStyleBackColor = false;
@@ -600,7 +606,7 @@
             // 
             AbrirResultadosBTN.Location = new Point(3, 3);
             AbrirResultadosBTN.Name = "AbrirResultadosBTN";
-            AbrirResultadosBTN.Size = new Size(94, 29);
+            AbrirResultadosBTN.Size = new Size(82, 25);
             AbrirResultadosBTN.TabIndex = 52;
             AbrirResultadosBTN.Text = "Abrir";
             AbrirResultadosBTN.UseVisualStyleBackColor = true;
@@ -609,60 +615,60 @@
             // label18
             // 
             label18.AutoSize = true;
-            label18.Location = new Point(362, 107);
+            label18.Location = new Point(317, 91);
             label18.Name = "label18";
-            label18.Size = new Size(87, 20);
+            label18.Size = new Size(77, 17);
             label18.TabIndex = 44;
             label18.Text = "Id de Canal:";
             // 
             // MaxResultYoutubeNM
             // 
-            MaxResultYoutubeNM.Location = new Point(431, 37);
+            MaxResultYoutubeNM.Location = new Point(377, 31);
             MaxResultYoutubeNM.Maximum = new decimal(new int[] { 50, 0, 0, 0 });
             MaxResultYoutubeNM.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             MaxResultYoutubeNM.Name = "MaxResultYoutubeNM";
-            MaxResultYoutubeNM.Size = new Size(79, 27);
+            MaxResultYoutubeNM.Size = new Size(69, 25);
             MaxResultYoutubeNM.TabIndex = 6;
             MaxResultYoutubeNM.TextAlign = HorizontalAlignment.Right;
             MaxResultYoutubeNM.Value = new decimal(new int[] { 50, 0, 0, 0 });
             // 
             // IdCanalTBX
             // 
-            IdCanalTBX.Location = new Point(455, 104);
+            IdCanalTBX.Location = new Point(398, 88);
             IdCanalTBX.Name = "IdCanalTBX";
-            IdCanalTBX.Size = new Size(224, 27);
+            IdCanalTBX.Size = new Size(196, 25);
             IdCanalTBX.TabIndex = 43;
             // 
             // label6
             // 
             label6.AutoSize = true;
-            label6.Location = new Point(240, 39);
+            label6.Location = new Point(210, 33);
             label6.Name = "label6";
-            label6.Size = new Size(188, 20);
+            label6.Size = new Size(168, 17);
             label6.TabIndex = 7;
             label6.Text = "Nro maximo de resultados:";
             // 
             // label16
             // 
             label16.AutoSize = true;
-            label16.Location = new Point(4, 107);
+            label16.Location = new Point(4, 91);
             label16.Name = "label16";
-            label16.Size = new Size(104, 20);
+            label16.Size = new Size(92, 17);
             label16.TabIndex = 40;
             label16.Text = "Tipo de Canal:";
             // 
             // InicioYoutbDTP
             // 
-            InicioYoutbDTP.Location = new Point(100, 68);
+            InicioYoutbDTP.Location = new Point(88, 58);
             InicioYoutbDTP.Name = "InicioYoutbDTP";
-            InicioYoutbDTP.Size = new Size(293, 27);
+            InicioYoutbDTP.Size = new Size(257, 25);
             InicioYoutbDTP.TabIndex = 17;
             // 
             // FinYoutbDTP
             // 
-            FinYoutbDTP.Location = new Point(478, 68);
+            FinYoutbDTP.Location = new Point(418, 58);
             FinYoutbDTP.Name = "FinYoutbDTP";
-            FinYoutbDTP.Size = new Size(295, 27);
+            FinYoutbDTP.Size = new Size(259, 25);
             FinYoutbDTP.TabIndex = 18;
             // 
             // FiltroVideoYTPanel
@@ -676,226 +682,242 @@
             FiltroVideoYTPanel.Controls.Add(DefinicionComboBox);
             FiltroVideoYTPanel.Controls.Add(label13);
             FiltroVideoYTPanel.Controls.Add(label14);
+            FiltroVideoYTPanel.Controls.Add(BuscarYoutubeBTN);
             FiltroVideoYTPanel.Controls.Add(VideoCategoriaComboBox);
             FiltroVideoYTPanel.Controls.Add(label15);
             FiltroVideoYTPanel.Dock = DockStyle.Bottom;
-            FiltroVideoYTPanel.Location = new Point(0, 137);
+            FiltroVideoYTPanel.Location = new Point(0, 114);
             FiltroVideoYTPanel.Name = "FiltroVideoYTPanel";
-            FiltroVideoYTPanel.Size = new Size(1171, 74);
+            FiltroVideoYTPanel.Size = new Size(1025, 65);
             FiltroVideoYTPanel.TabIndex = 47;
             // 
             // TipoVideoComboBox
             // 
             TipoVideoComboBox.FormattingEnabled = true;
-            TipoVideoComboBox.Location = new Point(115, 9);
+            TipoVideoComboBox.Location = new Point(101, 8);
             TipoVideoComboBox.Name = "TipoVideoComboBox";
-            TipoVideoComboBox.Size = new Size(216, 28);
+            TipoVideoComboBox.Size = new Size(190, 25);
             TipoVideoComboBox.TabIndex = 37;
             // 
             // DuracionYoutubeVideoCBX
             // 
             DuracionYoutubeVideoCBX.FormattingEnabled = true;
             DuracionYoutubeVideoCBX.Items.AddRange(new object[] { "Todas las duraciones", "Corto (de 0 a 4 min)", "Mediana (de 4 a 20 min)", "Larga (20 min o más)" });
-            DuracionYoutubeVideoCBX.Location = new Point(780, 9);
+            DuracionYoutubeVideoCBX.Location = new Point(682, 8);
             DuracionYoutubeVideoCBX.Name = "DuracionYoutubeVideoCBX";
-            DuracionYoutubeVideoCBX.Size = new Size(217, 28);
+            DuracionYoutubeVideoCBX.Size = new Size(190, 25);
             DuracionYoutubeVideoCBX.TabIndex = 4;
             DuracionYoutubeVideoCBX.Text = "Duracion";
             // 
             // label8
             // 
             label8.AutoSize = true;
-            label8.Location = new Point(702, 12);
+            label8.Location = new Point(614, 10);
             label8.Name = "label8";
-            label8.Size = new Size(72, 20);
+            label8.Size = new Size(63, 17);
             label8.TabIndex = 23;
             label8.Text = "Duracion:";
             // 
             // SubtitulosComboBox
             // 
             SubtitulosComboBox.FormattingEnabled = true;
-            SubtitulosComboBox.Location = new Point(573, 43);
+            SubtitulosComboBox.Location = new Point(501, 37);
             SubtitulosComboBox.Name = "SubtitulosComboBox";
-            SubtitulosComboBox.Size = new Size(191, 28);
+            SubtitulosComboBox.Size = new Size(168, 25);
             SubtitulosComboBox.TabIndex = 30;
             // 
             // label12
             // 
             label12.AutoSize = true;
-            label12.Location = new Point(489, 46);
+            label12.Location = new Point(428, 39);
             label12.Name = "label12";
-            label12.Size = new Size(78, 20);
+            label12.Size = new Size(68, 17);
             label12.TabIndex = 31;
             label12.Text = "Subtitulos:";
             // 
             // DefinicionComboBox
             // 
             DefinicionComboBox.FormattingEnabled = true;
-            DefinicionComboBox.Location = new Point(457, 9);
+            DefinicionComboBox.Location = new Point(400, 8);
             DefinicionComboBox.Name = "DefinicionComboBox";
-            DefinicionComboBox.Size = new Size(211, 28);
+            DefinicionComboBox.Size = new Size(185, 25);
             DefinicionComboBox.TabIndex = 32;
             // 
             // label13
             // 
             label13.AutoSize = true;
-            label13.Location = new Point(373, 12);
+            label13.Location = new Point(326, 10);
             label13.Name = "label13";
-            label13.Size = new Size(80, 20);
+            label13.Size = new Size(68, 17);
             label13.TabIndex = 33;
             label13.Text = "Definicion:";
             // 
             // label14
             // 
             label14.AutoSize = true;
-            label14.Location = new Point(6, 46);
+            label14.Location = new Point(5, 39);
             label14.Name = "label14";
-            label14.Size = new Size(141, 20);
+            label14.Size = new Size(125, 17);
             label14.TabIndex = 35;
             label14.Text = "Categoria de Video:";
+            // 
+            // BuscarYoutubeBTN
+            // 
+            BuscarYoutubeBTN.BackColor = Color.FromArgb(255, 78, 69);
+            BuscarYoutubeBTN.FlatAppearance.BorderColor = Color.FromArgb(255, 78, 69);
+            BuscarYoutubeBTN.FlatAppearance.BorderSize = 0;
+            BuscarYoutubeBTN.FlatStyle = FlatStyle.Flat;
+            BuscarYoutubeBTN.ForeColor = SystemColors.InfoText;
+            BuscarYoutubeBTN.Location = new Point(936, 31);
+            BuscarYoutubeBTN.Name = "BuscarYoutubeBTN";
+            BuscarYoutubeBTN.Size = new Size(82, 25);
+            BuscarYoutubeBTN.TabIndex = 3;
+            BuscarYoutubeBTN.Text = "Buscar";
+            BuscarYoutubeBTN.UseVisualStyleBackColor = false;
+            BuscarYoutubeBTN.Click += BuscarYoutubeBTN_Click;
             // 
             // VideoCategoriaComboBox
             // 
             VideoCategoriaComboBox.FormattingEnabled = true;
-            VideoCategoriaComboBox.Location = new Point(153, 43);
+            VideoCategoriaComboBox.Location = new Point(134, 37);
             VideoCategoriaComboBox.Name = "VideoCategoriaComboBox";
-            VideoCategoriaComboBox.Size = new Size(285, 28);
+            VideoCategoriaComboBox.Size = new Size(250, 25);
             VideoCategoriaComboBox.TabIndex = 36;
             // 
             // label15
             // 
             label15.AutoSize = true;
-            label15.Location = new Point(5, 12);
+            label15.Location = new Point(4, 10);
             label15.Name = "label15";
-            label15.Size = new Size(104, 20);
+            label15.Size = new Size(92, 17);
             label15.TabIndex = 38;
             label15.Text = "Tipo de video:";
             // 
             // BuscarYoutubVideoTB
             // 
-            BuscarYoutubVideoTB.Location = new Point(168, 4);
+            BuscarYoutubVideoTB.Location = new Point(147, 3);
             BuscarYoutubVideoTB.Name = "BuscarYoutubVideoTB";
-            BuscarYoutubVideoTB.Size = new Size(615, 27);
+            BuscarYoutubVideoTB.Size = new Size(539, 25);
             BuscarYoutubVideoTB.TabIndex = 0;
             // 
             // TipoCanalComboBox
             // 
             TipoCanalComboBox.FormattingEnabled = true;
-            TipoCanalComboBox.Location = new Point(114, 103);
+            TipoCanalComboBox.Location = new Point(100, 88);
             TipoCanalComboBox.Name = "TipoCanalComboBox";
-            TipoCanalComboBox.Size = new Size(229, 28);
+            TipoCanalComboBox.Size = new Size(201, 25);
             TipoCanalComboBox.TabIndex = 39;
             // 
             // label5
             // 
             label5.AutoSize = true;
-            label5.Location = new Point(112, 7);
+            label5.Location = new Point(98, 6);
             label5.Name = "label5";
-            label5.Size = new Size(55, 20);
+            label5.Size = new Size(49, 17);
             label5.TabIndex = 1;
             label5.Text = "Buscar:";
             // 
             // label19
             // 
             label19.AutoSize = true;
-            label19.Location = new Point(702, 107);
+            label19.Location = new Point(614, 91);
             label19.Name = "label19";
-            label19.Size = new Size(59, 20);
+            label19.Size = new Size(51, 17);
             label19.TabIndex = 46;
             label19.Text = "Idioma:";
             // 
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(4, 73);
+            label4.Location = new Point(4, 62);
             label4.Name = "label4";
-            label4.Size = new Size(90, 20);
+            label4.Size = new Size(78, 17);
             label4.TabIndex = 19;
             label4.Text = "Fecha Inicio:";
             // 
             // IdiomaComboBox
             // 
             IdiomaComboBox.FormattingEnabled = true;
-            IdiomaComboBox.Location = new Point(769, 104);
+            IdiomaComboBox.Location = new Point(673, 88);
             IdiomaComboBox.Name = "IdiomaComboBox";
-            IdiomaComboBox.Size = new Size(259, 28);
+            IdiomaComboBox.Size = new Size(227, 25);
             IdiomaComboBox.TabIndex = 45;
             // 
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(399, 73);
+            label3.Location = new Point(349, 62);
             label3.Name = "label3";
-            label3.Size = new Size(73, 20);
+            label3.Size = new Size(64, 17);
             label3.TabIndex = 20;
             label3.Text = "Fecha Fin:";
             // 
             // label17
             // 
             label17.AutoSize = true;
-            label17.Location = new Point(789, 7);
+            label17.Location = new Point(690, 6);
             label17.Name = "label17";
-            label17.Size = new Size(132, 20);
+            label17.Size = new Size(117, 17);
             label17.TabIndex = 42;
             label17.Text = "Tipo de Busqueda:";
             // 
             // PaisComboBox
             // 
             PaisComboBox.FormattingEnabled = true;
-            PaisComboBox.Location = new Point(917, 37);
+            PaisComboBox.Location = new Point(802, 31);
             PaisComboBox.Name = "PaisComboBox";
-            PaisComboBox.Size = new Size(232, 28);
+            PaisComboBox.Size = new Size(204, 25);
             PaisComboBox.TabIndex = 24;
             // 
             // TipoBusquedaComboBox
             // 
             TipoBusquedaComboBox.FormattingEnabled = true;
-            TipoBusquedaComboBox.Location = new Point(927, 4);
+            TipoBusquedaComboBox.Location = new Point(811, 3);
             TipoBusquedaComboBox.Name = "TipoBusquedaComboBox";
-            TipoBusquedaComboBox.Size = new Size(232, 28);
+            TipoBusquedaComboBox.Size = new Size(204, 25);
             TipoBusquedaComboBox.TabIndex = 41;
             TipoBusquedaComboBox.SelectedIndexChanged += TipoBusquedaComboBox_SelectedIndexChanged;
             // 
             // label9
             // 
             label9.AutoSize = true;
-            label9.Location = new Point(874, 39);
+            label9.Location = new Point(765, 33);
             label9.Name = "label9";
-            label9.Size = new Size(37, 20);
+            label9.Size = new Size(34, 17);
             label9.TabIndex = 25;
             label9.Text = "Pais:";
             // 
             // label11
             // 
             label11.AutoSize = true;
-            label11.Location = new Point(794, 71);
+            label11.Location = new Point(695, 60);
             label11.Name = "label11";
-            label11.Size = new Size(127, 20);
+            label11.Size = new Size(113, 17);
             label11.TabIndex = 29;
             label11.Text = "Busqueda Segura:";
             // 
             // OrdenComboBox
             // 
             OrdenComboBox.FormattingEnabled = true;
-            OrdenComboBox.Location = new Point(587, 36);
+            OrdenComboBox.Location = new Point(514, 31);
             OrdenComboBox.Name = "OrdenComboBox";
-            OrdenComboBox.Size = new Size(168, 28);
+            OrdenComboBox.Size = new Size(148, 25);
             OrdenComboBox.TabIndex = 26;
             // 
             // SafeSearchComboBox
             // 
             SafeSearchComboBox.FormattingEnabled = true;
-            SafeSearchComboBox.Location = new Point(927, 67);
+            SafeSearchComboBox.Location = new Point(811, 57);
             SafeSearchComboBox.Name = "SafeSearchComboBox";
-            SafeSearchComboBox.Size = new Size(232, 28);
+            SafeSearchComboBox.Size = new Size(204, 25);
             SafeSearchComboBox.TabIndex = 28;
             // 
             // label10
             // 
             label10.AutoSize = true;
-            label10.Location = new Point(528, 39);
+            label10.Location = new Point(462, 33);
             label10.Name = "label10";
-            label10.Size = new Size(53, 20);
+            label10.Size = new Size(48, 17);
             label10.TabIndex = 27;
             label10.Text = "Orden:";
             // 
@@ -911,29 +933,28 @@
             ObtenerVideosYTPanel.Controls.Add(IDListaReprodTXBX);
             ObtenerVideosYTPanel.Controls.Add(label21);
             ObtenerVideosYTPanel.Controls.Add(IDCanalTXBX);
-            ObtenerVideosYTPanel.Controls.Add(BuscarYoutubeBTN);
             ObtenerVideosYTPanel.Controls.Add(ObtenerVideosIDListReprBTN);
             ObtenerVideosYTPanel.Dock = DockStyle.Bottom;
-            ObtenerVideosYTPanel.Location = new Point(0, 207);
+            ObtenerVideosYTPanel.Location = new Point(0, 174);
             ObtenerVideosYTPanel.Name = "ObtenerVideosYTPanel";
-            ObtenerVideosYTPanel.Size = new Size(1171, 117);
+            ObtenerVideosYTPanel.Size = new Size(1025, 101);
             ObtenerVideosYTPanel.TabIndex = 56;
             // 
             // label23
             // 
             label23.AutoSize = true;
-            label23.Location = new Point(114, 17);
+            label23.Location = new Point(7, 15);
             label23.Name = "label23";
-            label23.Size = new Size(133, 20);
+            label23.Size = new Size(118, 17);
             label23.TabIndex = 56;
             label23.Text = "Nombre del Canal:";
             // 
             // ObtenerVideosNombreCanalBTN
             // 
             ObtenerVideosNombreCanalBTN.BackColor = Color.FromArgb(227, 196, 82);
-            ObtenerVideosNombreCanalBTN.Location = new Point(825, 13);
+            ObtenerVideosNombreCanalBTN.Location = new Point(722, 11);
             ObtenerVideosNombreCanalBTN.Name = "ObtenerVideosNombreCanalBTN";
-            ObtenerVideosNombreCanalBTN.Size = new Size(319, 29);
+            ObtenerVideosNombreCanalBTN.Size = new Size(279, 25);
             ObtenerVideosNombreCanalBTN.TabIndex = 58;
             ObtenerVideosNombreCanalBTN.Text = "Obtener videos de Nombre Canal";
             ObtenerVideosNombreCanalBTN.UseVisualStyleBackColor = false;
@@ -942,27 +963,27 @@
             // 
             // NombreCanalTXBX
             // 
-            NombreCanalTXBX.Location = new Point(253, 14);
+            NombreCanalTXBX.Location = new Point(131, 11);
             NombreCanalTXBX.Name = "NombreCanalTXBX";
-            NombreCanalTXBX.Size = new Size(546, 27);
+            NombreCanalTXBX.Size = new Size(569, 25);
             NombreCanalTXBX.TabIndex = 57;
             NombreCanalTXBX.TextChanged += NombreCanalTXBX_TextChanged;
             // 
             // label22
             // 
             label22.AutoSize = true;
-            label22.Location = new Point(8, 55);
+            label22.Location = new Point(7, 47);
             label22.Name = "label22";
-            label22.Size = new Size(119, 20);
+            label22.Size = new Size(105, 17);
             label22.TabIndex = 53;
             label22.Text = "Id/URL de Canal:";
             // 
             // ObtenerVideosIDCanalBTN
             // 
             ObtenerVideosIDCanalBTN.BackColor = Color.FromArgb(227, 196, 82);
-            ObtenerVideosIDCanalBTN.Location = new Point(826, 51);
+            ObtenerVideosIDCanalBTN.Location = new Point(723, 43);
             ObtenerVideosIDCanalBTN.Name = "ObtenerVideosIDCanalBTN";
-            ObtenerVideosIDCanalBTN.Size = new Size(319, 29);
+            ObtenerVideosIDCanalBTN.Size = new Size(279, 25);
             ObtenerVideosIDCanalBTN.TabIndex = 55;
             ObtenerVideosIDCanalBTN.Text = "Obtener videos de ID Canal";
             ObtenerVideosIDCanalBTN.UseVisualStyleBackColor = false;
@@ -971,50 +992,35 @@
             // 
             // IDListaReprodTXBX
             // 
-            IDListaReprodTXBX.Location = new Point(236, 86);
+            IDListaReprodTXBX.Location = new Point(206, 73);
             IDListaReprodTXBX.Name = "IDListaReprodTXBX";
-            IDListaReprodTXBX.Size = new Size(564, 27);
+            IDListaReprodTXBX.Size = new Size(494, 25);
             IDListaReprodTXBX.TabIndex = 50;
             IDListaReprodTXBX.TextChanged += IDListaReprodTXBX_TextChanged;
             // 
             // label21
             // 
             label21.AutoSize = true;
-            label21.Location = new Point(8, 89);
+            label21.Location = new Point(7, 76);
             label21.Name = "label21";
-            label21.Size = new Size(229, 20);
+            label21.Size = new Size(203, 17);
             label21.TabIndex = 45;
             label21.Text = "Id/URL de Lista de Reproduccion:";
             // 
             // IDCanalTXBX
             // 
-            IDCanalTXBX.Location = new Point(133, 52);
+            IDCanalTXBX.Location = new Point(116, 44);
             IDCanalTXBX.Name = "IDCanalTXBX";
-            IDCanalTXBX.Size = new Size(667, 27);
+            IDCanalTXBX.Size = new Size(584, 25);
             IDCanalTXBX.TabIndex = 54;
             IDCanalTXBX.TextChanged += IDCanalTXBX_TextChanged;
-            // 
-            // BuscarYoutubeBTN
-            // 
-            BuscarYoutubeBTN.BackColor = Color.FromArgb(255, 78, 69);
-            BuscarYoutubeBTN.FlatAppearance.BorderColor = Color.FromArgb(255, 78, 69);
-            BuscarYoutubeBTN.FlatAppearance.BorderSize = 0;
-            BuscarYoutubeBTN.FlatStyle = FlatStyle.Flat;
-            BuscarYoutubeBTN.ForeColor = SystemColors.InfoText;
-            BuscarYoutubeBTN.Location = new Point(5, 13);
-            BuscarYoutubeBTN.Name = "BuscarYoutubeBTN";
-            BuscarYoutubeBTN.Size = new Size(94, 29);
-            BuscarYoutubeBTN.TabIndex = 3;
-            BuscarYoutubeBTN.Text = "Buscar";
-            BuscarYoutubeBTN.UseVisualStyleBackColor = false;
-            BuscarYoutubeBTN.Click += BuscarYoutubeBTN_Click;
             // 
             // ObtenerVideosIDListReprBTN
             // 
             ObtenerVideosIDListReprBTN.BackColor = Color.FromArgb(227, 196, 82);
-            ObtenerVideosIDListReprBTN.Location = new Point(826, 85);
+            ObtenerVideosIDListReprBTN.Location = new Point(723, 72);
             ObtenerVideosIDListReprBTN.Name = "ObtenerVideosIDListReprBTN";
-            ObtenerVideosIDListReprBTN.Size = new Size(319, 29);
+            ObtenerVideosIDListReprBTN.Size = new Size(279, 25);
             ObtenerVideosIDListReprBTN.TabIndex = 51;
             ObtenerVideosIDListReprBTN.Text = "Obtener videos de ID lista de Reproduccion";
             ObtenerVideosIDListReprBTN.UseVisualStyleBackColor = false;
@@ -1027,10 +1033,10 @@
             VideoTag.Controls.Add(panelProgreso);
             VideoTag.Controls.Add(LinkVideosLB);
             VideoTag.Controls.Add(panel1);
-            VideoTag.Location = new Point(4, 29);
+            VideoTag.Location = new Point(4, 26);
             VideoTag.Name = "VideoTag";
             VideoTag.Padding = new Padding(3);
-            VideoTag.Size = new Size(1171, 899);
+            VideoTag.Size = new Size(1025, 818);
             VideoTag.TabIndex = 0;
             VideoTag.Text = "Google Videos";
             VideoTag.UseVisualStyleBackColor = true;
@@ -1041,17 +1047,17 @@
             panelResultado.Controls.Add(SeleccionarTodosBTN);
             panelResultado.Controls.Add(ResultadosTotalesLabel);
             panelResultado.Controls.Add(AgregarEnviarSMplayerBTN);
-            panelResultado.Location = new Point(3, 237);
+            panelResultado.Location = new Point(3, 201);
             panelResultado.Name = "panelResultado";
-            panelResultado.Size = new Size(1165, 47);
+            panelResultado.Size = new Size(1019, 40);
             panelResultado.TabIndex = 20;
             panelResultado.Visible = false;
             // 
             // DescargVideosBTN
             // 
-            DescargVideosBTN.Location = new Point(367, 7);
+            DescargVideosBTN.Location = new Point(321, 6);
             DescargVideosBTN.Name = "DescargVideosBTN";
-            DescargVideosBTN.Size = new Size(244, 29);
+            DescargVideosBTN.Size = new Size(214, 25);
             DescargVideosBTN.TabIndex = 18;
             DescargVideosBTN.Text = "Descargar Videos Seleccionados";
             DescargVideosBTN.UseVisualStyleBackColor = true;
@@ -1059,9 +1065,9 @@
             // 
             // SeleccionarTodosBTN
             // 
-            SeleccionarTodosBTN.Location = new Point(673, 7);
+            SeleccionarTodosBTN.Location = new Point(589, 6);
             SeleccionarTodosBTN.Name = "SeleccionarTodosBTN";
-            SeleccionarTodosBTN.Size = new Size(163, 29);
+            SeleccionarTodosBTN.Size = new Size(143, 25);
             SeleccionarTodosBTN.TabIndex = 17;
             SeleccionarTodosBTN.Text = "Seleccionar Todos";
             SeleccionarTodosBTN.UseVisualStyleBackColor = true;
@@ -1070,17 +1076,17 @@
             // ResultadosTotalesLabel
             // 
             ResultadosTotalesLabel.AutoSize = true;
-            ResultadosTotalesLabel.Location = new Point(937, 11);
+            ResultadosTotalesLabel.Location = new Point(820, 9);
             ResultadosTotalesLabel.Name = "ResultadosTotalesLabel";
-            ResultadosTotalesLabel.Size = new Size(131, 20);
+            ResultadosTotalesLabel.Size = new Size(116, 17);
             ResultadosTotalesLabel.TabIndex = 16;
             ResultadosTotalesLabel.Text = "ResultadosTotales:";
             // 
             // AgregarEnviarSMplayerBTN
             // 
-            AgregarEnviarSMplayerBTN.Location = new Point(5, 6);
+            AgregarEnviarSMplayerBTN.Location = new Point(4, 5);
             AgregarEnviarSMplayerBTN.Name = "AgregarEnviarSMplayerBTN";
-            AgregarEnviarSMplayerBTN.Size = new Size(301, 30);
+            AgregarEnviarSMplayerBTN.Size = new Size(263, 26);
             AgregarEnviarSMplayerBTN.TabIndex = 15;
             AgregarEnviarSMplayerBTN.Text = "Agregar/Enviar seleccionados a Smplayer";
             AgregarEnviarSMplayerBTN.UseVisualStyleBackColor = true;
@@ -1093,51 +1099,51 @@
             panelProgreso.Controls.Add(VideoNumPagprogressBar);
             panelProgreso.Controls.Add(PaginasVisitadasLabel);
             panelProgreso.Controls.Add(NumeroPagTotalesLabel);
-            panelProgreso.Location = new Point(3, 147);
+            panelProgreso.Location = new Point(3, 125);
             panelProgreso.Name = "panelProgreso";
-            panelProgreso.Size = new Size(1165, 84);
+            panelProgreso.Size = new Size(1019, 71);
             panelProgreso.TabIndex = 19;
             panelProgreso.Visible = false;
             // 
             // ResultadosActualesProgressBar
             // 
-            ResultadosActualesProgressBar.Location = new Point(255, 39);
+            ResultadosActualesProgressBar.Location = new Point(223, 33);
             ResultadosActualesProgressBar.Name = "ResultadosActualesProgressBar";
-            ResultadosActualesProgressBar.Size = new Size(289, 29);
+            ResultadosActualesProgressBar.Size = new Size(253, 25);
             ResultadosActualesProgressBar.TabIndex = 16;
             // 
             // NumResultadosActulabel
             // 
             NumResultadosActulabel.AutoSize = true;
-            NumResultadosActulabel.Location = new Point(5, 44);
+            NumResultadosActulabel.Location = new Point(4, 37);
             NumResultadosActulabel.Name = "NumResultadosActulabel";
-            NumResultadosActulabel.Size = new Size(223, 20);
+            NumResultadosActulabel.Size = new Size(198, 17);
             NumResultadosActulabel.TabIndex = 15;
             NumResultadosActulabel.Text = "Numero de Resultados Actuales:";
             // 
             // VideoNumPagprogressBar
             // 
-            VideoNumPagprogressBar.Location = new Point(699, 40);
+            VideoNumPagprogressBar.Location = new Point(612, 34);
             VideoNumPagprogressBar.Name = "VideoNumPagprogressBar";
-            VideoNumPagprogressBar.Size = new Size(454, 28);
+            VideoNumPagprogressBar.Size = new Size(397, 24);
             VideoNumPagprogressBar.Step = 1;
             VideoNumPagprogressBar.TabIndex = 12;
             // 
             // PaginasVisitadasLabel
             // 
             PaginasVisitadasLabel.AutoSize = true;
-            PaginasVisitadasLabel.Location = new Point(541, 44);
+            PaginasVisitadasLabel.Location = new Point(473, 37);
             PaginasVisitadasLabel.Name = "PaginasVisitadasLabel";
-            PaginasVisitadasLabel.Size = new Size(125, 20);
+            PaginasVisitadasLabel.Size = new Size(112, 17);
             PaginasVisitadasLabel.TabIndex = 13;
             PaginasVisitadasLabel.Text = "Paginas Visitadas:";
             // 
             // NumeroPagTotalesLabel
             // 
             NumeroPagTotalesLabel.AutoSize = true;
-            NumeroPagTotalesLabel.Location = new Point(5, 12);
+            NumeroPagTotalesLabel.Location = new Point(4, 10);
             NumeroPagTotalesLabel.Name = "NumeroPagTotalesLabel";
-            NumeroPagTotalesLabel.Size = new Size(226, 20);
+            NumeroPagTotalesLabel.Size = new Size(203, 17);
             NumeroPagTotalesLabel.TabIndex = 14;
             NumeroPagTotalesLabel.Text = "Numero de Paginas encontradas:";
             // 
@@ -1148,10 +1154,11 @@
             LinkVideosLB.DisplayMember = "Title";
             LinkVideosLB.FormattingEnabled = true;
             LinkVideosLB.HorizontalScrollbar = true;
-            LinkVideosLB.Location = new Point(3, 282);
+            LinkVideosLB.ItemHeight = 17;
+            LinkVideosLB.Location = new Point(3, 240);
             LinkVideosLB.Name = "LinkVideosLB";
             LinkVideosLB.SelectionMode = SelectionMode.MultiExtended;
-            LinkVideosLB.Size = new Size(1165, 344);
+            LinkVideosLB.Size = new Size(1020, 293);
             LinkVideosLB.TabIndex = 9;
             LinkVideosLB.ValueMember = "URLVideo";
             LinkVideosLB.SelectedIndexChanged += listBox1_SelectedIndexChanged;
@@ -1174,15 +1181,15 @@
             panel1.Controls.Add(NumMinResultVideoNM);
             panel1.Location = new Point(3, 3);
             panel1.Name = "panel1";
-            panel1.Size = new Size(1165, 144);
+            panel1.Size = new Size(1019, 122);
             panel1.TabIndex = 21;
             // 
             // FechaFinlabel
             // 
             FechaFinlabel.AutoSize = true;
-            FechaFinlabel.Location = new Point(678, 107);
+            FechaFinlabel.Location = new Point(593, 91);
             FechaFinlabel.Name = "FechaFinlabel";
-            FechaFinlabel.Size = new Size(73, 20);
+            FechaFinlabel.Size = new Size(64, 17);
             FechaFinlabel.TabIndex = 20;
             FechaFinlabel.Text = "Fecha Fin:";
             FechaFinlabel.Visible = false;
@@ -1190,9 +1197,9 @@
             // FechaIniciolabel
             // 
             FechaIniciolabel.AutoSize = true;
-            FechaIniciolabel.Location = new Point(168, 110);
+            FechaIniciolabel.Location = new Point(147, 94);
             FechaIniciolabel.Name = "FechaIniciolabel";
-            FechaIniciolabel.Size = new Size(90, 20);
+            FechaIniciolabel.Size = new Size(78, 17);
             FechaIniciolabel.TabIndex = 19;
             FechaIniciolabel.Text = "Fecha Inicio:";
             FechaIniciolabel.Visible = false;
@@ -1200,17 +1207,17 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(5, 16);
+            label1.Location = new Point(4, 14);
             label1.Name = "label1";
-            label1.Size = new Size(55, 20);
+            label1.Size = new Size(49, 17);
             label1.TabIndex = 1;
             label1.Text = "Buscar:";
             // 
             // BuscarVideoTB
             // 
-            BuscarVideoTB.Location = new Point(61, 13);
+            BuscarVideoTB.Location = new Point(53, 11);
             BuscarVideoTB.Name = "BuscarVideoTB";
-            BuscarVideoTB.Size = new Size(550, 27);
+            BuscarVideoTB.Size = new Size(482, 25);
             BuscarVideoTB.TabIndex = 0;
             // 
             // SoloListaExtYtdlCKBX
@@ -1218,26 +1225,26 @@
             SoloListaExtYtdlCKBX.AutoSize = true;
             SoloListaExtYtdlCKBX.Checked = true;
             SoloListaExtYtdlCKBX.CheckState = CheckState.Checked;
-            SoloListaExtYtdlCKBX.Location = new Point(631, 15);
+            SoloListaExtYtdlCKBX.Location = new Point(552, 13);
             SoloListaExtYtdlCKBX.Name = "SoloListaExtYtdlCKBX";
-            SoloListaExtYtdlCKBX.Size = new Size(207, 24);
+            SoloListaExtYtdlCKBX.Size = new Size(182, 21);
             SoloListaExtYtdlCKBX.TabIndex = 2;
             SoloListaExtYtdlCKBX.Text = "Solo Lista Extractores yt-dl";
             SoloListaExtYtdlCKBX.UseVisualStyleBackColor = true;
             // 
             // FechaFinDTP
             // 
-            FechaFinDTP.Location = new Point(757, 102);
+            FechaFinDTP.Location = new Point(662, 87);
             FechaFinDTP.Name = "FechaFinDTP";
-            FechaFinDTP.Size = new Size(295, 27);
+            FechaFinDTP.Size = new Size(259, 25);
             FechaFinDTP.TabIndex = 18;
             FechaFinDTP.Visible = false;
             // 
             // BuscarVideoBTN
             // 
-            BuscarVideoBTN.Location = new Point(5, 103);
+            BuscarVideoBTN.Location = new Point(4, 88);
             BuscarVideoBTN.Name = "BuscarVideoBTN";
-            BuscarVideoBTN.Size = new Size(94, 29);
+            BuscarVideoBTN.Size = new Size(82, 25);
             BuscarVideoBTN.TabIndex = 3;
             BuscarVideoBTN.Text = "Buscar";
             BuscarVideoBTN.UseVisualStyleBackColor = true;
@@ -1245,9 +1252,9 @@
             // 
             // FechaInicioDTP
             // 
-            FechaInicioDTP.Location = new Point(264, 105);
+            FechaInicioDTP.Location = new Point(231, 89);
             FechaInicioDTP.Name = "FechaInicioDTP";
-            FechaInicioDTP.Size = new Size(293, 27);
+            FechaInicioDTP.Size = new Size(257, 25);
             FechaInicioDTP.TabIndex = 17;
             FechaInicioDTP.Visible = false;
             // 
@@ -1255,18 +1262,18 @@
             // 
             DuracionVideoCOMBX.FormattingEnabled = true;
             DuracionVideoCOMBX.Items.AddRange(new object[] { "Todas las duraciones", "Corto (de 0 a 4 min)", "Mediana (de 4 a 20 min)", "Larga (20 min o más)" });
-            DuracionVideoCOMBX.Location = new Point(61, 60);
+            DuracionVideoCOMBX.Location = new Point(53, 51);
             DuracionVideoCOMBX.Name = "DuracionVideoCOMBX";
-            DuracionVideoCOMBX.Size = new Size(264, 28);
+            DuracionVideoCOMBX.Size = new Size(232, 25);
             DuracionVideoCOMBX.TabIndex = 4;
             DuracionVideoCOMBX.Text = "Duracion";
             // 
             // AltaCalidadCKBX
             // 
             AltaCalidadCKBX.AutoSize = true;
-            AltaCalidadCKBX.Location = new Point(673, 62);
+            AltaCalidadCKBX.Location = new Point(589, 53);
             AltaCalidadCKBX.Name = "AltaCalidadCKBX";
-            AltaCalidadCKBX.Size = new Size(113, 24);
+            AltaCalidadCKBX.Size = new Size(97, 21);
             AltaCalidadCKBX.TabIndex = 16;
             AltaCalidadCKBX.Text = "Alta Calidad";
             AltaCalidadCKBX.UseVisualStyleBackColor = true;
@@ -1275,9 +1282,9 @@
             // 
             FechaVideoCOMBX.FormattingEnabled = true;
             FechaVideoCOMBX.Items.AddRange(new object[] { "De Cualquier Fecha", "Ultima Hora", "Ultimas 24 Horas", "Ultima Semana", "Ultimo Mes", "Ultimo Año", "Personalizar" });
-            FechaVideoCOMBX.Location = new Point(388, 60);
+            FechaVideoCOMBX.Location = new Point(340, 51);
             FechaVideoCOMBX.Name = "FechaVideoCOMBX";
-            FechaVideoCOMBX.Size = new Size(252, 28);
+            FechaVideoCOMBX.Size = new Size(221, 25);
             FechaVideoCOMBX.TabIndex = 5;
             FechaVideoCOMBX.Text = "Fecha";
             FechaVideoCOMBX.SelectedIndexChanged += FechaVideoCB_Changed;
@@ -1285,18 +1292,18 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(883, 17);
+            label2.Location = new Point(773, 14);
             label2.Name = "label2";
-            label2.Size = new Size(185, 20);
+            label2.Size = new Size(165, 17);
             label2.TabIndex = 7;
             label2.Text = "Nro minimo de resultados:";
             // 
             // NumMinResultVideoNM
             // 
-            NumMinResultVideoNM.Location = new Point(1074, 15);
+            NumMinResultVideoNM.Location = new Point(940, 13);
             NumMinResultVideoNM.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             NumMinResultVideoNM.Name = "NumMinResultVideoNM";
-            NumMinResultVideoNM.Size = new Size(79, 27);
+            NumMinResultVideoNM.Size = new Size(69, 25);
             NumMinResultVideoNM.TabIndex = 6;
             NumMinResultVideoNM.Value = new decimal(new int[] { 1, 0, 0, 0 });
             // 
@@ -1304,10 +1311,10 @@
             // 
             ImagenTag.Controls.Add(BusquedaImagenFiltrosPanel);
             ImagenTag.Controls.Add(ImagenesFLPanel);
-            ImagenTag.Location = new Point(4, 29);
+            ImagenTag.Location = new Point(4, 26);
             ImagenTag.Name = "ImagenTag";
             ImagenTag.Padding = new Padding(3);
-            ImagenTag.Size = new Size(1171, 899);
+            ImagenTag.Size = new Size(1025, 818);
             ImagenTag.TabIndex = 1;
             ImagenTag.Text = "Imagenes";
             ImagenTag.UseVisualStyleBackColor = true;
@@ -1323,17 +1330,17 @@
             BusquedaImagenFiltrosPanel.Controls.Add(BuscarImagenesTXBX);
             BusquedaImagenFiltrosPanel.Controls.Add(label28);
             BusquedaImagenFiltrosPanel.Dock = DockStyle.Bottom;
-            BusquedaImagenFiltrosPanel.Location = new Point(3, 0);
+            BusquedaImagenFiltrosPanel.Location = new Point(3, 54);
             BusquedaImagenFiltrosPanel.Name = "BusquedaImagenFiltrosPanel";
-            BusquedaImagenFiltrosPanel.Size = new Size(1165, 138);
+            BusquedaImagenFiltrosPanel.Size = new Size(1019, 117);
             BusquedaImagenFiltrosPanel.TabIndex = 5;
             // 
             // FormatoImagenCBX
             // 
             FormatoImagenCBX.FormattingEnabled = true;
-            FormatoImagenCBX.Location = new Point(679, 104);
+            FormatoImagenCBX.Location = new Point(594, 88);
             FormatoImagenCBX.Name = "FormatoImagenCBX";
-            FormatoImagenCBX.Size = new Size(151, 28);
+            FormatoImagenCBX.Size = new Size(133, 25);
             FormatoImagenCBX.TabIndex = 15;
             FormatoImagenCBX.SelectedIndexChanged += FormatoImagenCBX_SelectedIndexChanged;
             // 
@@ -1345,17 +1352,17 @@
             ImagControlesPanel.Controls.Add(TipoImagenCBX);
             ImagControlesPanel.Controls.Add(label31);
             ImagControlesPanel.Controls.Add(FechaImagenCBX);
-            ImagControlesPanel.Location = new Point(5, 52);
+            ImagControlesPanel.Location = new Point(4, 44);
             ImagControlesPanel.Name = "ImagControlesPanel";
-            ImagControlesPanel.Size = new Size(918, 46);
+            ImagControlesPanel.Size = new Size(803, 39);
             ImagControlesPanel.TabIndex = 14;
             // 
             // label29
             // 
             label29.AutoSize = true;
-            label29.Location = new Point(3, 12);
+            label29.Location = new Point(3, 10);
             label29.Name = "label29";
-            label29.Size = new Size(64, 20);
+            label29.Size = new Size(57, 17);
             label29.TabIndex = 6;
             label29.Text = "Tamaño:";
             // 
@@ -1363,17 +1370,17 @@
             // 
             TamanioImagenCBX.FormattingEnabled = true;
             TamanioImagenCBX.Items.AddRange(new object[] { "Cualquier tamaño", "Grandes", "Medianas", "Iconos" });
-            TamanioImagenCBX.Location = new Point(73, 9);
+            TamanioImagenCBX.Location = new Point(64, 8);
             TamanioImagenCBX.Name = "TamanioImagenCBX";
-            TamanioImagenCBX.Size = new Size(242, 28);
+            TamanioImagenCBX.Size = new Size(212, 25);
             TamanioImagenCBX.TabIndex = 5;
             // 
             // label30
             // 
             label30.AutoSize = true;
-            label30.Location = new Point(321, 12);
+            label30.Location = new Point(281, 10);
             label30.Name = "label30";
-            label30.Size = new Size(42, 20);
+            label30.Size = new Size(37, 17);
             label30.TabIndex = 7;
             label30.Text = "Tipo:";
             // 
@@ -1381,17 +1388,17 @@
             // 
             TipoImagenCBX.FormattingEnabled = true;
             TipoImagenCBX.Items.AddRange(new object[] { "Cualquier tipo", "Imagenes prediseñadas", "Dibujo de lineas", "GIF" });
-            TipoImagenCBX.Location = new Point(369, 9);
+            TipoImagenCBX.Location = new Point(323, 8);
             TipoImagenCBX.Name = "TipoImagenCBX";
-            TipoImagenCBX.Size = new Size(255, 28);
+            TipoImagenCBX.Size = new Size(224, 25);
             TipoImagenCBX.TabIndex = 8;
             // 
             // label31
             // 
             label31.AutoSize = true;
-            label31.Location = new Point(642, 12);
+            label31.Location = new Point(562, 10);
             label31.Name = "label31";
-            label31.Size = new Size(50, 20);
+            label31.Size = new Size(44, 17);
             label31.TabIndex = 10;
             label31.Text = "Fecha:";
             // 
@@ -1399,17 +1406,17 @@
             // 
             FechaImagenCBX.FormattingEnabled = true;
             FechaImagenCBX.Items.AddRange(new object[] { "Cualquier fecha", "Ultimas 24 horas", "Ultima semana", "Ultimo mes", "Ultimo año" });
-            FechaImagenCBX.Location = new Point(698, 9);
+            FechaImagenCBX.Location = new Point(611, 8);
             FechaImagenCBX.Name = "FechaImagenCBX";
-            FechaImagenCBX.Size = new Size(202, 28);
+            FechaImagenCBX.Size = new Size(177, 25);
             FechaImagenCBX.TabIndex = 9;
             // 
             // ObtenerImagenURLCKBX
             // 
             ObtenerImagenURLCKBX.AutoSize = true;
-            ObtenerImagenURLCKBX.Location = new Point(764, 23);
+            ObtenerImagenURLCKBX.Location = new Point(668, 20);
             ObtenerImagenURLCKBX.Name = "ObtenerImagenURLCKBX";
-            ObtenerImagenURLCKBX.Size = new Size(159, 24);
+            ObtenerImagenURLCKBX.Size = new Size(142, 21);
             ObtenerImagenURLCKBX.TabIndex = 13;
             ObtenerImagenURLCKBX.Text = "Obtener desde URL";
             ObtenerImagenURLCKBX.UseVisualStyleBackColor = true;
@@ -1417,9 +1424,9 @@
             // 
             // SelecTodoImagBTN
             // 
-            SelecTodoImagBTN.Location = new Point(145, 103);
+            SelecTodoImagBTN.Location = new Point(127, 88);
             SelecTodoImagBTN.Name = "SelecTodoImagBTN";
-            SelecTodoImagBTN.Size = new Size(139, 29);
+            SelecTodoImagBTN.Size = new Size(122, 25);
             SelecTodoImagBTN.TabIndex = 12;
             SelecTodoImagBTN.Text = "Seleccionar Todo";
             SelecTodoImagBTN.UseVisualStyleBackColor = true;
@@ -1427,9 +1434,9 @@
             // 
             // GuardarImagSelecBTN
             // 
-            GuardarImagSelecBTN.Location = new Point(374, 103);
+            GuardarImagSelecBTN.Location = new Point(327, 88);
             GuardarImagSelecBTN.Name = "GuardarImagSelecBTN";
-            GuardarImagSelecBTN.Size = new Size(252, 29);
+            GuardarImagSelecBTN.Size = new Size(220, 25);
             GuardarImagSelecBTN.TabIndex = 11;
             GuardarImagSelecBTN.Text = "Guardar Imagenes Seleccionadas";
             GuardarImagSelecBTN.UseVisualStyleBackColor = true;
@@ -1437,9 +1444,9 @@
             // 
             // BuscarImagenBTN
             // 
-            BuscarImagenBTN.Location = new Point(5, 103);
+            BuscarImagenBTN.Location = new Point(4, 88);
             BuscarImagenBTN.Name = "BuscarImagenBTN";
-            BuscarImagenBTN.Size = new Size(94, 29);
+            BuscarImagenBTN.Size = new Size(82, 25);
             BuscarImagenBTN.TabIndex = 4;
             BuscarImagenBTN.Text = "Buscar";
             BuscarImagenBTN.UseVisualStyleBackColor = true;
@@ -1447,17 +1454,17 @@
             // 
             // BuscarImagenesTXBX
             // 
-            BuscarImagenesTXBX.Location = new Point(66, 19);
+            BuscarImagenesTXBX.Location = new Point(58, 16);
             BuscarImagenesTXBX.Name = "BuscarImagenesTXBX";
-            BuscarImagenesTXBX.Size = new Size(674, 27);
+            BuscarImagenesTXBX.Size = new Size(590, 25);
             BuscarImagenesTXBX.TabIndex = 2;
             // 
             // label28
             // 
             label28.AutoSize = true;
-            label28.Location = new Point(5, 26);
+            label28.Location = new Point(4, 22);
             label28.Name = "label28";
-            label28.Size = new Size(55, 20);
+            label28.Size = new Size(49, 17);
             label28.TabIndex = 3;
             label28.Text = "Buscar:";
             // 
@@ -1465,9 +1472,9 @@
             // 
             ImagenesFLPanel.AutoScroll = true;
             ImagenesFLPanel.Dock = DockStyle.Bottom;
-            ImagenesFLPanel.Location = new Point(3, 138);
+            ImagenesFLPanel.Location = new Point(3, 171);
             ImagenesFLPanel.Name = "ImagenesFLPanel";
-            ImagenesFLPanel.Size = new Size(1165, 758);
+            ImagenesFLPanel.Size = new Size(1019, 644);
             ImagenesFLPanel.TabIndex = 4;
             // 
             // Descargatag
@@ -1480,9 +1487,9 @@
             Descargatag.Controls.Add(label20);
             Descargatag.Controls.Add(DescargaDirecVideosBTN);
             Descargatag.Controls.Add(URLsDDVideosRTB);
-            Descargatag.Location = new Point(4, 29);
+            Descargatag.Location = new Point(4, 26);
             Descargatag.Name = "Descargatag";
-            Descargatag.Size = new Size(1171, 899);
+            Descargatag.Size = new Size(1025, 818);
             Descargatag.TabIndex = 3;
             Descargatag.Text = "Descarga/Edicion Directa";
             Descargatag.UseVisualStyleBackColor = true;
@@ -1490,24 +1497,24 @@
             // label27
             // 
             label27.AutoSize = true;
-            label27.Location = new Point(203, 275);
+            label27.Location = new Point(178, 234);
             label27.Name = "label27";
-            label27.Size = new Size(122, 20);
+            label27.Size = new Size(109, 17);
             label27.TabIndex = 7;
             label27.Text = "URL de Video YT:";
             // 
             // URLDDVideoTXBX
             // 
-            URLDDVideoTXBX.Location = new Point(331, 272);
+            URLDDVideoTXBX.Location = new Point(290, 231);
             URLDDVideoTXBX.Name = "URLDDVideoTXBX";
-            URLDDVideoTXBX.Size = new Size(832, 27);
+            URLDDVideoTXBX.Size = new Size(728, 25);
             URLDDVideoTXBX.TabIndex = 6;
             // 
             // ObtenerInfoDirecYTVideoBTN
             // 
-            ObtenerInfoDirecYTVideoBTN.Location = new Point(12, 271);
+            ObtenerInfoDirecYTVideoBTN.Location = new Point(10, 230);
             ObtenerInfoDirecYTVideoBTN.Name = "ObtenerInfoDirecYTVideoBTN";
-            ObtenerInfoDirecYTVideoBTN.Size = new Size(175, 29);
+            ObtenerInfoDirecYTVideoBTN.Size = new Size(153, 25);
             ObtenerInfoDirecYTVideoBTN.TabIndex = 5;
             ObtenerInfoDirecYTVideoBTN.Text = "Obtener Info Video YT";
             ObtenerInfoDirecYTVideoBTN.UseVisualStyleBackColor = true;
@@ -1515,9 +1522,9 @@
             // 
             // AgregarThumbnailsBTN
             // 
-            AgregarThumbnailsBTN.Location = new Point(203, 329);
+            AgregarThumbnailsBTN.Location = new Point(178, 280);
             AgregarThumbnailsBTN.Name = "AgregarThumbnailsBTN";
-            AgregarThumbnailsBTN.Size = new Size(225, 29);
+            AgregarThumbnailsBTN.Size = new Size(197, 25);
             AgregarThumbnailsBTN.TabIndex = 4;
             AgregarThumbnailsBTN.Text = "Agregar Thumbnails a Archivo";
             AgregarThumbnailsBTN.UseVisualStyleBackColor = true;
@@ -1525,9 +1532,9 @@
             // 
             // ComprimirVideosBTN
             // 
-            ComprimirVideosBTN.Location = new Point(12, 329);
+            ComprimirVideosBTN.Location = new Point(10, 280);
             ComprimirVideosBTN.Name = "ComprimirVideosBTN";
-            ComprimirVideosBTN.Size = new Size(154, 29);
+            ComprimirVideosBTN.Size = new Size(135, 25);
             ComprimirVideosBTN.TabIndex = 3;
             ComprimirVideosBTN.Text = "Comprimir Videos";
             ComprimirVideosBTN.UseVisualStyleBackColor = true;
@@ -1536,17 +1543,17 @@
             // label20
             // 
             label20.AutoSize = true;
-            label20.Location = new Point(12, 50);
+            label20.Location = new Point(10, 42);
             label20.Name = "label20";
-            label20.Size = new Size(114, 20);
+            label20.Size = new Size(103, 17);
             label20.TabIndex = 2;
             label20.Text = "URLs de Videos:";
             // 
             // DescargaDirecVideosBTN
             // 
-            DescargaDirecVideosBTN.Location = new Point(12, 18);
+            DescargaDirecVideosBTN.Location = new Point(10, 15);
             DescargaDirecVideosBTN.Name = "DescargaDirecVideosBTN";
-            DescargaDirecVideosBTN.Size = new Size(205, 29);
+            DescargaDirecVideosBTN.Size = new Size(179, 25);
             DescargaDirecVideosBTN.TabIndex = 1;
             DescargaDirecVideosBTN.Text = "Descargar Videos/musica";
             DescargaDirecVideosBTN.UseVisualStyleBackColor = true;
@@ -1554,66 +1561,124 @@
             // 
             // URLsDDVideosRTB
             // 
-            URLsDDVideosRTB.Location = new Point(12, 82);
+            URLsDDVideosRTB.Location = new Point(10, 70);
             URLsDDVideosRTB.Name = "URLsDDVideosRTB";
-            URLsDDVideosRTB.Size = new Size(1151, 169);
+            URLsDDVideosRTB.Size = new Size(1008, 144);
             URLsDDVideosRTB.TabIndex = 0;
             URLsDDVideosRTB.Text = "";
             // 
             // ConfiguracionTab
             // 
+            ConfiguracionTab.Controls.Add(BuscarPathFileFfmpegBTN);
+            ConfiguracionTab.Controls.Add(PathFileFfmpegTXBX);
+            ConfiguracionTab.Controls.Add(label35);
+            ConfiguracionTab.Controls.Add(BuscarPathFileSMPlayerBTN);
+            ConfiguracionTab.Controls.Add(PathFileSMPlayerTXBX);
+            ConfiguracionTab.Controls.Add(label34);
             ConfiguracionTab.Controls.Add(BuscarPathFileYtDlpBTN);
             ConfiguracionTab.Controls.Add(PathFileYtDlpTXBX);
             ConfiguracionTab.Controls.Add(label33);
             ConfiguracionTab.Controls.Add(YTApiKeyTXBX);
             ConfiguracionTab.Controls.Add(label32);
             ConfiguracionTab.Controls.Add(GuardarConfigBTN);
-            ConfiguracionTab.Location = new Point(4, 29);
+            ConfiguracionTab.Location = new Point(4, 26);
             ConfiguracionTab.Name = "ConfiguracionTab";
             ConfiguracionTab.Padding = new Padding(3);
-            ConfiguracionTab.Size = new Size(1171, 899);
+            ConfiguracionTab.Size = new Size(1025, 818);
             ConfiguracionTab.TabIndex = 4;
             ConfiguracionTab.Text = "Configuracion";
             ConfiguracionTab.UseVisualStyleBackColor = true;
             ConfiguracionTab.Enter += CargarConfiguracionesTab;
             // 
+            // PathFileFfmpegTXBX
+            // 
+            PathFileFfmpegTXBX.Location = new Point(219, 135);
+            PathFileFfmpegTXBX.Name = "PathFileFfmpegTXBX";
+            PathFileFfmpegTXBX.Size = new Size(678, 25);
+            PathFileFfmpegTXBX.TabIndex = 10;
+            // 
+            // label35
+            // 
+            label35.AutoSize = true;
+            label35.Location = new Point(18, 138);
+            label35.Name = "label35";
+            label35.Size = new Size(180, 17);
+            label35.TabIndex = 9;
+            label35.Text = "Direccion del Archivo ffmpeg:";
+            // 
+            // BuscarPathFileSMPlayerBTN
+            // 
+            BuscarPathFileSMPlayerBTN.Location = new Point(903, 105);
+            BuscarPathFileSMPlayerBTN.Name = "BuscarPathFileSMPlayerBTN";
+            BuscarPathFileSMPlayerBTN.Size = new Size(82, 25);
+            BuscarPathFileSMPlayerBTN.TabIndex = 8;
+            BuscarPathFileSMPlayerBTN.Text = "Buscar";
+            BuscarPathFileSMPlayerBTN.UseVisualStyleBackColor = true;
+            BuscarPathFileSMPlayerBTN.Click += BuscarPathFileSMPlayerBTN_Click;
+            // 
+            // PathFileSMPlayerTXBX
+            // 
+            PathFileSMPlayerTXBX.Location = new Point(219, 102);
+            PathFileSMPlayerTXBX.Name = "PathFileSMPlayerTXBX";
+            PathFileSMPlayerTXBX.Size = new Size(678, 25);
+            PathFileSMPlayerTXBX.TabIndex = 7;
+            // 
+            // label34
+            // 
+            label34.AutoSize = true;
+            label34.Location = new Point(18, 105);
+            label34.Name = "label34";
+            label34.Size = new Size(192, 17);
+            label34.TabIndex = 6;
+            label34.Text = "Direccion del Archivo SMPlayer:";
+            // 
+            // BuscarPathFileYtDlpBTN
+            // 
+            BuscarPathFileYtDlpBTN.Location = new Point(901, 73);
+            BuscarPathFileYtDlpBTN.Name = "BuscarPathFileYtDlpBTN";
+            BuscarPathFileYtDlpBTN.Size = new Size(82, 25);
+            BuscarPathFileYtDlpBTN.TabIndex = 5;
+            BuscarPathFileYtDlpBTN.Text = "Buscar";
+            BuscarPathFileYtDlpBTN.UseVisualStyleBackColor = true;
+            BuscarPathFileYtDlpBTN.Click += BuscarPathFileYtDlpBTN_Click;
+            // 
             // PathFileYtDlpTXBX
             // 
-            PathFileYtDlpTXBX.Location = new Point(250, 88);
+            PathFileYtDlpTXBX.Location = new Point(219, 75);
             PathFileYtDlpTXBX.Name = "PathFileYtDlpTXBX";
-            PathFileYtDlpTXBX.Size = new Size(774, 27);
+            PathFileYtDlpTXBX.Size = new Size(678, 25);
             PathFileYtDlpTXBX.TabIndex = 4;
             // 
             // label33
             // 
             label33.AutoSize = true;
-            label33.Location = new Point(20, 88);
+            label33.Location = new Point(18, 75);
             label33.Name = "label33";
-            label33.Size = new Size(224, 20);
+            label33.Size = new Size(195, 17);
             label33.TabIndex = 3;
             label33.Text = "Direccion del Archivo yt-dlp.exe:";
             // 
             // YTApiKeyTXBX
             // 
-            YTApiKeyTXBX.Location = new Point(150, 49);
+            YTApiKeyTXBX.Location = new Point(131, 42);
             YTApiKeyTXBX.Name = "YTApiKeyTXBX";
-            YTApiKeyTXBX.Size = new Size(1001, 27);
+            YTApiKeyTXBX.Size = new Size(876, 25);
             YTApiKeyTXBX.TabIndex = 2;
             // 
             // label32
             // 
             label32.AutoSize = true;
-            label32.Location = new Point(20, 52);
+            label32.Location = new Point(18, 44);
             label32.Name = "label32";
-            label32.Size = new Size(124, 20);
+            label32.Size = new Size(109, 17);
             label32.TabIndex = 1;
             label32.Text = "YouTube Api Key:";
             // 
             // GuardarConfigBTN
             // 
-            GuardarConfigBTN.Location = new Point(949, 15);
+            GuardarConfigBTN.Location = new Point(830, 13);
             GuardarConfigBTN.Name = "GuardarConfigBTN";
-            GuardarConfigBTN.Size = new Size(202, 29);
+            GuardarConfigBTN.Size = new Size(177, 25);
             GuardarConfigBTN.TabIndex = 0;
             GuardarConfigBTN.Text = "Guardar Configuraciones";
             GuardarConfigBTN.UseVisualStyleBackColor = true;
@@ -1626,23 +1691,23 @@
             VerificarVideosbackgrWorker.ProgressChanged += BWVerificarVideo_Progreso;
             VerificarVideosbackgrWorker.RunWorkerCompleted += BWVerificarVideo_Resultado;
             // 
-            // BuscarPathFileYtDlpBTN
+            // BuscarPathFileFfmpegBTN
             // 
-            BuscarPathFileYtDlpBTN.Location = new Point(1030, 86);
-            BuscarPathFileYtDlpBTN.Name = "BuscarPathFileYtDlpBTN";
-            BuscarPathFileYtDlpBTN.Size = new Size(94, 29);
-            BuscarPathFileYtDlpBTN.TabIndex = 5;
-            BuscarPathFileYtDlpBTN.Text = "Buscar";
-            BuscarPathFileYtDlpBTN.UseVisualStyleBackColor = true;
-            BuscarPathFileYtDlpBTN.Click += BuscarPathFileYtDlpBTN_Click;
+            BuscarPathFileFfmpegBTN.Location = new Point(903, 138);
+            BuscarPathFileFfmpegBTN.Name = "BuscarPathFileFfmpegBTN";
+            BuscarPathFileFfmpegBTN.Size = new Size(82, 25);
+            BuscarPathFileFfmpegBTN.TabIndex = 11;
+            BuscarPathFileFfmpegBTN.Text = "Buscar";
+            BuscarPathFileFfmpegBTN.UseVisualStyleBackColor = true;
+            BuscarPathFileFfmpegBTN.Click += BuscarPathFileFfmpegBTN_Click;
             // 
             // MainForm
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 17F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1179, 932);
+            ClientSize = new Size(1033, 848);
             Controls.Add(tabControl1);
-            MinimumSize = new Size(1197, 979);
+            MinimumSize = new Size(1049, 838);
             Name = "MainForm";
             Text = "Multimedia Scrapper";
             Load += MainForm_Load;
@@ -1827,5 +1892,12 @@
         private Label label33;
         private TextBox PathFileYtDlpTXBX;
         private Button BuscarPathFileYtDlpBTN;
+        private TextBox PathFileSMPlayerTXBX;
+        private Label label34;
+        private Button BuscarPathFileSMPlayerBTN;
+        private Button button1;
+        private TextBox PathFileFfmpegTXBX;
+        private Label label35;
+        private Button BuscarPathFileFfmpegBTN;
     }
 }

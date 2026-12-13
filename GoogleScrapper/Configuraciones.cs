@@ -10,11 +10,16 @@ namespace GoogleScrapper
     {
         public static string YoutubeApiKey { get; set; } = "";
         public static string YtDlpExe { get; set; } = "";
+        public static string SMPlayerExe { get; set; } = "";
+        public static string FfmpegExe { get; set; } = "";  
     }
 
     internal class ConfiguracionesApp
     {
         public string YoutubeApiKey { get; set; } = "";
         public string PathExeFileYtDlp { get; set; } = "";
+        public string PathExeFileSMPlayer { get; set; } = "";
+        public string PathExeFileFfmpeg { get; set; } = "";
+
     }
 }

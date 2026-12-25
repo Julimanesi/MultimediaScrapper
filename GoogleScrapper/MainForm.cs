@@ -325,7 +325,7 @@ namespace GoogleScrapper
                 resultadoVideos = resultadoVideos.DistinctBy(x => x.URLVideo).ToList();
                 worker.ReportProgress((int)(((decimal)nroPagina / nroPaginasTotales) * 100), new ProgresoTotal(resultadoVideos.Count, nroPagina, nroPaginasTotales));
             }
-            while (resultadoVideos.Count < NroMinimoResultados && nroPaginasTotales > nroPagina);
+            while (resultadoVideos.Count < NroMinimoResultados && videoScrapper.GetSiguienteResultado() != null);
             e.Result = resultadoVideos;
         }
 
@@ -1582,6 +1582,7 @@ namespace GoogleScrapper
                     Configuraciones.YtDlpExe = configuracionesApp?.PathExeFileYtDlp ?? "";
                     Configuraciones.SMPlayerExe = configuracionesApp?.PathExeFileSMPlayer ?? "";
                     Configuraciones.FfmpegExe = configuracionesApp?.PathExeFileFfmpeg ?? "";
+                    Configuraciones.SerpApiKey = configuracionesApp?.SerpApiKey ?? "";
                 }
             }
             catch (Exception ex)
@@ -1598,6 +1599,7 @@ namespace GoogleScrapper
                 PathFileYtDlpTXBX.Text = Configuraciones.YtDlpExe;
                 PathFileSMPlayerTXBX.Text = Configuraciones.SMPlayerExe;
                 PathFileFfmpegTXBX.Text = Configuraciones.FfmpegExe;
+                SerpApiKeyTXBX.Text = Configuraciones.SerpApiKey;
             }
             catch (Exception ex)
             {
@@ -1622,6 +1624,9 @@ namespace GoogleScrapper
 
                 configuracionesApp.PathExeFileFfmpeg = PathFileFfmpegTXBX.Text;
                 Configuraciones.FfmpegExe = configuracionesApp.PathExeFileFfmpeg;
+
+                configuracionesApp.SerpApiKey = SerpApiKeyTXBX.Text;
+                Configuraciones.SerpApiKey = configuracionesApp.SerpApiKey;
 
                 File.WriteAllText(ConfigFilePath, JsonConvert.SerializeObject(configuracionesApp));
                 MessageBox.Show("Configuracion Guardada!");

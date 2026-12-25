@@ -1,4 +1,8 @@
-﻿using System;
+﻿using Google.Apis.Services;
+using Google.Apis.YouTube.v3;
+using HtmlAgilityPack;
+using SerpApi;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Linq;
@@ -6,7 +10,6 @@ using System.Runtime.Intrinsics.Arm;
 using System.Text;
 using System.Threading.Tasks;
 using System.Web;
-using HtmlAgilityPack;
 
 namespace GoogleScrapper
 {
@@ -22,6 +25,8 @@ namespace GoogleScrapper
         public DateTime FechaInicio { get; set; }
         public DateTime FechaFin { get; set; }
 
+        private SerpApiResponse? ResultadoActual = null;
+
         public VideoScrapper(string nombreVideo, int indexDuracion = 0, int indexFecha = 0, bool altaCalidad = false, DateTime fechaInicio = new DateTime(), DateTime fechaFin = new DateTime())
         {
             NombreVideo = nombreVideo;
@@ -32,7 +37,91 @@ namespace GoogleScrapper
             FechaFin = fechaFin;
         }
 
+        #region SerpApi
+
         public List<ResultadoVideo> ObtenerLinksVideos(int pagina = 0)
+        {
+            List<ResultadoVideo> resultadoVideoList = new List<ResultadoVideo>();
+
+            using var client = GetSerpApiClient();
+            string tbs = "";
+            if (IndexDuracion != 0 || IndexFecha != 0 || AltaCalidad)
+            {
+                List<string> tbsParam = new List<string>();
+                if (IndexDuracion != 0)
+                    tbsParam.Add("dur:" + GetCodigoDuracion(IndexDuracion));
+                if (IndexFecha != 0)
+                    tbsParam.Add(GetCodigoFecha(IndexFecha));
+                if (AltaCalidad)
+                    tbsParam.Add("hq:h");
+                tbs += string.Join(",", tbsParam);
+            }
+
+            var parameters = new Dictionary<string, string>
+            {
+                ["engine"] = "google_videos_light",
+                ["q"] = NombreVideo,
+                ["start"] = (pagina * 10).ToString(),
+                ["safe"] = "off",
+                ["tbs"] = tbs
+            };
+            using var results = client.Search(parameters);
+            ResultadoActual = results;
+            var video_results = results.Root.GetProperty("video_results");
+            video_results.EnumerateArray().ToList().ForEach(video =>
+            {
+                string link = video.TryGetProperty("link", out var linkProperty) ? linkProperty.GetString() : string.Empty;
+                string title = video.TryGetProperty("title", out var titleProperty) ? titleProperty.GetString() : string.Empty;
+                string duration = video.TryGetProperty("duration", out var durationProperty) ? durationProperty.GetString() : string.Empty;
+                string thumbnail = video.TryGetProperty("thumbnail", out var thumbnailProperty) ? thumbnailProperty.GetString() : string.Empty;
+                string date = video.TryGetProperty("date", out var dateProperty) ? dateProperty.GetString() : string.Empty;
+                resultadoVideoList.Add(new ResultadoVideo(link, title, duration, thumbnail, date));
+            });
+            return resultadoVideoList;
+        }
+
+        private SerpApiClient GetSerpApiClient()
+        {
+            if (string.IsNullOrWhiteSpace(Configuraciones.SerpApiKey))
+            {
+                throw new Exception("Api Key de SerpApi Vacia");
+            }
+            return new SerpApiClient(Configuraciones.SerpApiKey);
+        }
+
+        public async Task<SerpApiResponse?> GetSiguienteResultado()
+        {
+            try
+            {
+                using var client = GetSerpApiClient();
+                if(ResultadoActual == null)
+                {
+                    return null;
+                }
+                ResultadoActual = await client.NextPageAsync(ResultadoActual);
+                return ResultadoActual;
+            }
+            catch (Exception)
+            {
+                return null;
+            }
+        }
+
+        public int GetNroPaginas(BackgroundWorker worker)
+        {            
+            int nroPaginas = 10;
+            { 
+                worker.ReportProgress(0, new ProgresoTotal(0, 0, nroPaginas));
+            }
+            return nroPaginas;
+        }
+
+        #endregion
+
+
+        #region Scrapper Viejo
+
+        public List<ResultadoVideo> ObtenerLinksVideosScrapperViejo(int pagina = 0)
         {
             List<ResultadoVideo> resultadoVideoList = new List<ResultadoVideo>();
             string request = MainForm.URLGoogle + NombreVideo.Replace(" ", "+") + videoURLSelect;
@@ -70,7 +159,7 @@ namespace GoogleScrapper
                             {
                                 resultadoVideoList.Where(x => x.URLVideo == link).First().Title += "  Duracion:" + titulo;
                             }
-                            resultadoVideoList.Add(new ResultadoVideo(link, titulo));
+                            resultadoVideoList.Add(new ResultadoVideo(link, titulo, string.Empty, string.Empty, string.Empty));
                         }
                     }
                 }
@@ -79,7 +168,7 @@ namespace GoogleScrapper
             return resultadoVideoList.DistinctBy(x => x.URLVideo).ToList();
         }
 
-        public int GetNroPaginas(BackgroundWorker worker)
+        public int GetNroPaginasScrapperViejo(BackgroundWorker worker)
         {
             //TODO ver esto
             //return 30;
@@ -109,6 +198,8 @@ namespace GoogleScrapper
             }
             return nroPaginas;
         }
+
+        #endregion
 
         private string GetCodigoDuracion(int index)
         {

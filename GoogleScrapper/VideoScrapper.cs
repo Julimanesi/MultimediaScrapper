@@ -25,7 +25,7 @@ namespace GoogleScrapper
         public DateTime FechaInicio { get; set; }
         public DateTime FechaFin { get; set; }
 
-        private SerpApiResponse? ResultadoActual = null;
+        public SerpApiResponse? ResultadoActual { get; set; } = null;
 
         public VideoScrapper(string nombreVideo, int indexDuracion = 0, int indexFecha = 0, bool altaCalidad = false, DateTime fechaInicio = new DateTime(), DateTime fechaFin = new DateTime())
         {
@@ -39,7 +39,7 @@ namespace GoogleScrapper
 
         #region SerpApi
 
-        public List<ResultadoVideo> ObtenerLinksVideos(int pagina = 0)
+        public async Task<List<ResultadoVideo>> ObtenerLinksVideos(int pagina = 0)
         {
             List<ResultadoVideo> resultadoVideoList = new List<ResultadoVideo>();
 
@@ -65,9 +65,20 @@ namespace GoogleScrapper
                 ["safe"] = "off",
                 ["tbs"] = tbs
             };
-            using var results = client.Search(parameters);
-            ResultadoActual = results;
-            var video_results = results.Root.GetProperty("video_results");
+            if (pagina == 0)
+            {
+                var results = client.Search(parameters);
+                ResultadoActual = results;
+            }
+            else
+            {
+                await GetSiguienteResultado(client);
+            }
+            if (ResultadoActual == null)
+            {
+                return resultadoVideoList;
+            }
+            var video_results = ResultadoActual.Root.GetProperty("video_results");
             video_results.EnumerateArray().ToList().ForEach(video =>
             {
                 string link = video.TryGetProperty("link", out var linkProperty) ? linkProperty.GetString() : string.Empty;
@@ -89,11 +100,10 @@ namespace GoogleScrapper
             return new SerpApiClient(Configuraciones.SerpApiKey);
         }
 
-        public async Task<SerpApiResponse?> GetSiguienteResultado()
+        public async Task<SerpApiResponse?> GetSiguienteResultado(SerpApiClient client)
         {
             try
             {
-                using var client = GetSerpApiClient();
                 if(ResultadoActual == null)
                 {
                     return null;
@@ -110,7 +120,8 @@ namespace GoogleScrapper
         public int GetNroPaginas(BackgroundWorker worker)
         {            
             int nroPaginas = 10;
-            { 
+            if (worker != null)
+            {
                 worker.ReportProgress(0, new ProgresoTotal(0, 0, nroPaginas));
             }
             return nroPaginas;

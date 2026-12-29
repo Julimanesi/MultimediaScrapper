@@ -179,7 +179,6 @@
             YTApiKeyTXBX = new TextBox();
             label32 = new Label();
             GuardarConfigBTN = new Button();
-            VerificarVideosbackgrWorker = new System.ComponentModel.BackgroundWorker();
             tabControl1.SuspendLayout();
             YoutubeTag.SuspendLayout();
             BotoneraYoutube.SuspendLayout();
@@ -1827,13 +1826,6 @@
             GuardarConfigBTN.UseVisualStyleBackColor = true;
             GuardarConfigBTN.Click += GuardarConfigBTN_Click;
             // 
-            // VerificarVideosbackgrWorker
-            // 
-            VerificarVideosbackgrWorker.WorkerReportsProgress = true;
-            VerificarVideosbackgrWorker.DoWork += BWVerificarVideo_Dowork;
-            VerificarVideosbackgrWorker.ProgressChanged += BWVerificarVideo_Progreso;
-            VerificarVideosbackgrWorker.RunWorkerCompleted += BWVerificarVideo_Resultado;
-            // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
@@ -1912,7 +1904,6 @@
         private Label FechaIniciolabel;
         private Button SeleccionarTodosBTN;
         private Label NumResultadosActulabel;
-        private System.ComponentModel.BackgroundWorker VerificarVideosbackgrWorker;
         private ProgressBar ResultadosActualesProgressBar;
         private Button DescargVideosBTN;
         private TabPage YoutubeTag;

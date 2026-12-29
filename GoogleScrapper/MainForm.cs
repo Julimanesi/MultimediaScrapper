@@ -176,7 +176,7 @@ namespace GoogleScrapper
         #region Google Video Scrapper
 
         #region Eventos Controles
-        private void BuscarVideoBTN_Click(object sender, EventArgs e)
+        private async void BuscarVideoBTN_Click(object sender, EventArgs e)
         {
             //Pongo a 0 cada vez que presiono el boton buscar
             resultadoVideoBindingSource.DataSource = new BindingSource();
@@ -194,8 +194,27 @@ namespace GoogleScrapper
             NroMinimoResultados = (int)NumMinResultVideoNM.Value;
             panelProgreso.Visible = true;
             VideoScrapper videoScrapper = new VideoScrapper(BuscarVideoTB.Text, DuracionVideoCOMBX.SelectedIndex, FechaVideoCOMBX.SelectedIndex, AltaCalidadCKBX.Checked, FechaInicioDTP.Value, FechaFinDTP.Value);
-            VerificarVideosbackgrWorker.RunWorkerAsync(videoScrapper);
             BuscarVideoBTN.Enabled = false;
+
+            var progress = new Progress<ProgresoTotal>(p => ActualizarProgresoVideo(p));
+            var resultados = await VerificarVideoAsync(videoScrapper, progress);
+
+            if (resultados != null)
+            {
+                resultadoVideoBindingSource.DataSource = resultados;
+                panelResultado.Visible = true;
+                ResultadosTotalesLabel.Text = $"Resultados Totales: {resultados.Count}";
+            }
+            BuscarVideoBTN.Enabled = true;
+        }
+
+        private void ActualizarProgresoVideo(ProgresoTotal progreso)
+        {
+            VideoNumPagprogressBar.Value = (int)(((decimal)progreso.NroPaginasVisitadas / progreso.NroPaginasEncontradas) * 100);
+            NumeroPagTotalesLabel.Text = $"Numero de paginas encontradas: {progreso.NroPaginasEncontradas}";
+            PaginasVisitadasLabel.Text = $"Paginas Visitadas:({progreso.NroPaginasVisitadas})";
+            ResultadosActualesProgressBar.Value = progreso.NroResultadosActuales < NroMinimoResultados ? (int)(((decimal)progreso.NroResultadosActuales / NroMinimoResultados) * 100) : 100;
+            NumResultadosActulabel.Text = $"Numero de Resultados Actuales: {progreso.NroResultadosActuales}";
         }
 
         private void listBox1_SelectedIndexChanged(object sender, EventArgs e)
@@ -273,13 +292,13 @@ namespace GoogleScrapper
         }
         #endregion
 
-        private List<ResultadoVideo> ObtenerVideosReproduciblesPorPagina(VideoScrapper videoScrapper, List<string> ListaEstractores, int pagina)
+        private async Task<List<ResultadoVideo>> ObtenerVideosReproduciblesPorPagina(VideoScrapper videoScrapper, List<string> ListaEstractores, int pagina)
         {
             var resultadoVideosReproducibles = new ConcurrentBag<ResultadoVideo>();
             try
             {
                 EjecucionProcesos.ObtenerDirEjecYtDlp();//Lo hago para que tire una excepcion si no tiene la direccion del ejecutable
-                List<ResultadoVideo> resultadoVideos = videoScrapper.ObtenerLinksVideos(pagina);
+                List<ResultadoVideo> resultadoVideos = await videoScrapper.ObtenerLinksVideos(pagina);
                 if (SoloListaExtYtdlCKBX.Checked)
                     //resultadoVideos = resultadoVideos.Where(x => ListaEstractores.Any(c => x.URLVideo.Split(".")[1].ToLower() == c.ToLower())).ToList();
                     resultadoVideos = resultadoVideos.Where(x => x.URLVideo.Contains("http") && ListaEstractores.Any(c => new Uri(x.URLVideo).Host.Split('.')[new Uri(x.URLVideo).Host.Split('.').Length - 2] == c.ToLower())).ToList();
@@ -310,23 +329,29 @@ namespace GoogleScrapper
         }
 
         #region Background Workers
-        private void BWVerificarVideo_Dowork(object sender, DoWorkEventArgs e)
+        private async Task<List<ResultadoVideo>> VerificarVideoAsync(VideoScrapper videoScrapper, IProgress<ProgresoTotal> progress)
         {
-            BackgroundWorker worker = sender as BackgroundWorker;
-            VideoScrapper videoScrapper = (VideoScrapper)e.Argument;
-            int nroPaginasTotales = videoScrapper.GetNroPaginas(worker);
-            worker.ReportProgress(0, new ProgresoTotal(0, 0, nroPaginasTotales));
-            List<string> ListaEstractores = EjecucionProcesos.GetListaExtractores();
-            List<ResultadoVideo> resultadoVideos = new List<ResultadoVideo>();
-            int nroPagina = 0;
-            do
+            try
             {
-                resultadoVideos.AddRange(ObtenerVideosReproduciblesPorPagina(videoScrapper, ListaEstractores, nroPagina++));
-                resultadoVideos = resultadoVideos.DistinctBy(x => x.URLVideo).ToList();
-                worker.ReportProgress((int)(((decimal)nroPagina / nroPaginasTotales) * 100), new ProgresoTotal(resultadoVideos.Count, nroPagina, nroPaginasTotales));
+                int nroPaginasTotales = videoScrapper.GetNroPaginas(null);
+                progress?.Report(new ProgresoTotal(0, 0, nroPaginasTotales));
+                List<string> ListaEstractores = EjecucionProcesos.GetListaExtractores();
+                List<ResultadoVideo> resultadoVideos = new List<ResultadoVideo>();
+                int nroPagina = 0;
+                do
+                {
+                    resultadoVideos.AddRange(await ObtenerVideosReproduciblesPorPagina(videoScrapper, ListaEstractores, nroPagina++));
+                    resultadoVideos = resultadoVideos.DistinctBy(x => x.URLVideo).ToList();
+                    progress?.Report(new ProgresoTotal(resultadoVideos.Count, nroPagina, nroPaginasTotales));
+                }
+                while (resultadoVideos.Count < NroMinimoResultados && videoScrapper.ResultadoActual != null);
+                return resultadoVideos;
             }
-            while (resultadoVideos.Count < NroMinimoResultados && videoScrapper.GetSiguienteResultado() != null);
-            e.Result = resultadoVideos;
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error al verificar videos");
+                return null;
+            }
         }
 
         private void BWVerificarVideo_Progreso(object sender, ProgressChangedEventArgs e)

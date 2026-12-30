@@ -147,7 +147,6 @@
             TipoImagenCBX = new ComboBox();
             label31 = new Label();
             FechaImagenCBX = new ComboBox();
-            ObtenerImagenURLCKBX = new CheckBox();
             SelecTodoImagBTN = new Button();
             GuardarImagSelecBTN = new Button();
             BuscarImagenBTN = new Button();
@@ -1396,17 +1395,16 @@
             // 
             BusquedaImagenFiltrosPanel.Controls.Add(FormatoImagenCBX);
             BusquedaImagenFiltrosPanel.Controls.Add(ImagControlesPanel);
-            BusquedaImagenFiltrosPanel.Controls.Add(ObtenerImagenURLCKBX);
             BusquedaImagenFiltrosPanel.Controls.Add(SelecTodoImagBTN);
             BusquedaImagenFiltrosPanel.Controls.Add(GuardarImagSelecBTN);
             BusquedaImagenFiltrosPanel.Controls.Add(BuscarImagenBTN);
             BusquedaImagenFiltrosPanel.Controls.Add(BuscarImagenesTXBX);
             BusquedaImagenFiltrosPanel.Controls.Add(label28);
             BusquedaImagenFiltrosPanel.Dock = DockStyle.Bottom;
-            BusquedaImagenFiltrosPanel.Location = new Point(3, 65);
+            BusquedaImagenFiltrosPanel.Location = new Point(3, 0);
             BusquedaImagenFiltrosPanel.Margin = new Padding(3, 4, 3, 4);
             BusquedaImagenFiltrosPanel.Name = "BusquedaImagenFiltrosPanel";
-            BusquedaImagenFiltrosPanel.Size = new Size(1167, 138);
+            BusquedaImagenFiltrosPanel.Size = new Size(1167, 203);
             BusquedaImagenFiltrosPanel.TabIndex = 5;
             // 
             // FormatoImagenCBX
@@ -1489,18 +1487,6 @@
             FechaImagenCBX.Name = "FechaImagenCBX";
             FechaImagenCBX.Size = new Size(202, 28);
             FechaImagenCBX.TabIndex = 9;
-            // 
-            // ObtenerImagenURLCKBX
-            // 
-            ObtenerImagenURLCKBX.AutoSize = true;
-            ObtenerImagenURLCKBX.Location = new Point(763, 24);
-            ObtenerImagenURLCKBX.Margin = new Padding(3, 4, 3, 4);
-            ObtenerImagenURLCKBX.Name = "ObtenerImagenURLCKBX";
-            ObtenerImagenURLCKBX.Size = new Size(159, 24);
-            ObtenerImagenURLCKBX.TabIndex = 13;
-            ObtenerImagenURLCKBX.Text = "Obtener desde URL";
-            ObtenerImagenURLCKBX.UseVisualStyleBackColor = true;
-            ObtenerImagenURLCKBX.CheckedChanged += ObtenerImagenURLCKBX_CheckedChanged;
             // 
             // SelecTodoImagBTN
             // 
@@ -2007,7 +1993,6 @@
         private Label label30;
         private Button GuardarImagSelecBTN;
         private Button SelecTodoImagBTN;
-        private CheckBox ObtenerImagenURLCKBX;
         private Panel ImagControlesPanel;
         private ComboBox FormatoImagenCBX;
         private TabPage ConfiguracionTab;

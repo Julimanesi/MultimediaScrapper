@@ -8,6 +8,10 @@ namespace GoogleScrapper
 {
     public class ResultadoImagen
     {
+        public ResultadoImagen(string resultadoImagen)
+        {
+            URL = resultadoImagen;
+        }
         public string URL { get; set; } = string.Empty;
     }
 }

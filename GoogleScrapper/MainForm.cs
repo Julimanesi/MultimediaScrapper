@@ -1346,13 +1346,13 @@ namespace GoogleScrapper
 
         #region Eventos
 
-        private void BuscarImagenBTN_Click(object sender, EventArgs e)
+        private async void BuscarImagenBTN_Click(object sender, EventArgs e)
         {
             try
             {
                 ImagenesFLPanel.Controls.Clear();
                 ImagenScrapper imagenScrapper = new ImagenScrapper(BuscarImagenesTXBX.Text, TamanioImagenCBX.SelectedIndex, 0, TipoImagenCBX.SelectedIndex, FechaImagenCBX.SelectedIndex);
-                ImagenesLiks = imagenScrapper.ObtenerLinksImagenes(ObtenerImagenURLCKBX.Checked);
+                ImagenesLiks = await imagenScrapper.ObtenerLinksImagenes(0);
                 foreach (ResultadoImagen link in ImagenesLiks)
                 {
                     ImagenesFLPanel.Controls.Add(CargarImagenEnPictureBox(link.URL));
@@ -1375,10 +1375,7 @@ namespace GoogleScrapper
             }
         }
 
-        private void ObtenerImagenURLCKBX_CheckedChanged(object sender, EventArgs e)
-        {
-            ImagControlesPanel.Visible = !ObtenerImagenURLCKBX.Checked;
-        }
+        
 
         private void GuardarImagSelecBTN_Click(object sender, EventArgs e)
         {
@@ -1498,7 +1495,7 @@ namespace GoogleScrapper
             try
             {
                 FolderBrowserDialog folderDialog = new FolderBrowserDialog();
-                string nombreArchivo = ObtenerImagenURLCKBX.Checked ? BuscarImagenesTXBX.Text.Substring(BuscarImagenesTXBX.Text.LastIndexOf('/') + 1) : BuscarImagenesTXBX.Text;
+                string nombreArchivo = BuscarImagenesTXBX.Text;
                 if (folderDialog.ShowDialog() == DialogResult.OK)
                 {
                     int i = 1;

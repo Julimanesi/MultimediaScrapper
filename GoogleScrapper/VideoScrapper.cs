@@ -67,7 +67,7 @@ namespace GoogleScrapper
             };
             if (pagina == 0)
             {
-                var results = client.Search(parameters);
+                var results = await client.SearchAsync(parameters);
                 ResultadoActual = results;
             }
             else

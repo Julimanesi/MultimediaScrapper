@@ -103,7 +103,7 @@ namespace GoogleScrapper
             };
             if (pagina == 0)
             {
-                var results = client.Search(parameters);
+                var results = await client.SearchAsync(parameters);
                 ResultadoActual = results;
             }
             else
@@ -120,7 +120,8 @@ namespace GoogleScrapper
                 string link = image.TryGetProperty("link", out var linkProperty) ? linkProperty.GetString() : string.Empty;
                 string title = image.TryGetProperty("title", out var titleProperty) ? titleProperty.GetString() : string.Empty;
                 string thumbnail = image.TryGetProperty("thumbnail", out var thumbnailProperty) ? thumbnailProperty.GetString() : string.Empty;
-                resultadoImagenList.Add(new ResultadoImagen(thumbnail));
+                string original = image.TryGetProperty("original", out var originalProperty) ? originalProperty.GetString() : string.Empty;
+                resultadoImagenList.Add(new ResultadoImagen(!string.IsNullOrWhiteSpace(original) ? original : thumbnail));
             });
             return resultadoImagenList;
         }

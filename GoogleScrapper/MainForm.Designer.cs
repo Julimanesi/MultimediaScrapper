@@ -212,7 +212,7 @@
             tabControl1.Margin = new Padding(3, 4, 3, 4);
             tabControl1.Name = "tabControl1";
             tabControl1.SelectedIndex = 0;
-            tabControl1.Size = new Size(1181, 998);
+            tabControl1.Size = new Size(1181, 931);
             tabControl1.TabIndex = 0;
             // 
             // YoutubeTag
@@ -223,7 +223,7 @@
             YoutubeTag.Location = new Point(4, 29);
             YoutubeTag.Margin = new Padding(3, 4, 3, 4);
             YoutubeTag.Name = "YoutubeTag";
-            YoutubeTag.Size = new Size(1173, 965);
+            YoutubeTag.Size = new Size(1173, 899);
             YoutubeTag.TabIndex = 2;
             YoutubeTag.Text = "YouTube";
             YoutubeTag.UseVisualStyleBackColor = true;
@@ -236,7 +236,7 @@
             ResultadosYouTubeFlowLayPanel.Location = new Point(0, 517);
             ResultadosYouTubeFlowLayPanel.Margin = new Padding(3, 4, 3, 4);
             ResultadosYouTubeFlowLayPanel.Name = "ResultadosYouTubeFlowLayPanel";
-            ResultadosYouTubeFlowLayPanel.Size = new Size(1173, 448);
+            ResultadosYouTubeFlowLayPanel.Size = new Size(1173, 382);
             ResultadosYouTubeFlowLayPanel.TabIndex = 0;
             // 
             // BotoneraYoutube
@@ -1090,7 +1090,7 @@
             VideoTag.Margin = new Padding(3, 4, 3, 4);
             VideoTag.Name = "VideoTag";
             VideoTag.Padding = new Padding(3, 4, 3, 4);
-            VideoTag.Size = new Size(1173, 965);
+            VideoTag.Size = new Size(1173, 899);
             VideoTag.TabIndex = 0;
             VideoTag.Text = "Google Videos";
             VideoTag.UseVisualStyleBackColor = true;
@@ -1386,7 +1386,7 @@
             ImagenTag.Margin = new Padding(3, 4, 3, 4);
             ImagenTag.Name = "ImagenTag";
             ImagenTag.Padding = new Padding(3, 4, 3, 4);
-            ImagenTag.Size = new Size(1173, 965);
+            ImagenTag.Size = new Size(1173, 898);
             ImagenTag.TabIndex = 1;
             ImagenTag.Text = "Imagenes";
             ImagenTag.UseVisualStyleBackColor = true;
@@ -1400,17 +1400,17 @@
             BusquedaImagenFiltrosPanel.Controls.Add(BuscarImagenBTN);
             BusquedaImagenFiltrosPanel.Controls.Add(BuscarImagenesTXBX);
             BusquedaImagenFiltrosPanel.Controls.Add(label28);
-            BusquedaImagenFiltrosPanel.Dock = DockStyle.Bottom;
-            BusquedaImagenFiltrosPanel.Location = new Point(3, 0);
+            BusquedaImagenFiltrosPanel.Dock = DockStyle.Top;
+            BusquedaImagenFiltrosPanel.Location = new Point(3, 4);
             BusquedaImagenFiltrosPanel.Margin = new Padding(3, 4, 3, 4);
             BusquedaImagenFiltrosPanel.Name = "BusquedaImagenFiltrosPanel";
-            BusquedaImagenFiltrosPanel.Size = new Size(1167, 203);
+            BusquedaImagenFiltrosPanel.Size = new Size(1167, 155);
             BusquedaImagenFiltrosPanel.TabIndex = 5;
             // 
             // FormatoImagenCBX
             // 
             FormatoImagenCBX.FormattingEnabled = true;
-            FormatoImagenCBX.Location = new Point(679, 104);
+            FormatoImagenCBX.Location = new Point(716, 105);
             FormatoImagenCBX.Margin = new Padding(3, 4, 3, 4);
             FormatoImagenCBX.Name = "FormatoImagenCBX";
             FormatoImagenCBX.Size = new Size(151, 28);
@@ -1490,7 +1490,7 @@
             // 
             // SelecTodoImagBTN
             // 
-            SelecTodoImagBTN.Location = new Point(145, 104);
+            SelecTodoImagBTN.Location = new Point(254, 104);
             SelecTodoImagBTN.Margin = new Padding(3, 4, 3, 4);
             SelecTodoImagBTN.Name = "SelecTodoImagBTN";
             SelecTodoImagBTN.Size = new Size(139, 29);
@@ -1501,7 +1501,7 @@
             // 
             // GuardarImagSelecBTN
             // 
-            GuardarImagSelecBTN.Location = new Point(374, 104);
+            GuardarImagSelecBTN.Location = new Point(422, 104);
             GuardarImagSelecBTN.Margin = new Padding(3, 4, 3, 4);
             GuardarImagSelecBTN.Name = "GuardarImagSelecBTN";
             GuardarImagSelecBTN.Size = new Size(251, 29);
@@ -1515,9 +1515,9 @@
             BuscarImagenBTN.Location = new Point(5, 104);
             BuscarImagenBTN.Margin = new Padding(3, 4, 3, 4);
             BuscarImagenBTN.Name = "BuscarImagenBTN";
-            BuscarImagenBTN.Size = new Size(94, 29);
+            BuscarImagenBTN.Size = new Size(163, 29);
             BuscarImagenBTN.TabIndex = 4;
-            BuscarImagenBTN.Text = "Buscar";
+            BuscarImagenBTN.Text = "Buscar imágenes";
             BuscarImagenBTN.UseVisualStyleBackColor = true;
             BuscarImagenBTN.Click += BuscarImagenBTN_Click;
             // 
@@ -1540,12 +1540,12 @@
             // 
             // ImagenesFLPanel
             // 
+            ImagenesFLPanel.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             ImagenesFLPanel.AutoScroll = true;
-            ImagenesFLPanel.Dock = DockStyle.Bottom;
-            ImagenesFLPanel.Location = new Point(3, 203);
+            ImagenesFLPanel.Location = new Point(3, 160);
             ImagenesFLPanel.Margin = new Padding(3, 4, 3, 4);
             ImagenesFLPanel.Name = "ImagenesFLPanel";
-            ImagenesFLPanel.Size = new Size(1167, 758);
+            ImagenesFLPanel.Size = new Size(1167, 734);
             ImagenesFLPanel.TabIndex = 4;
             // 
             // Descargatag
@@ -1561,7 +1561,7 @@
             Descargatag.Location = new Point(4, 29);
             Descargatag.Margin = new Padding(3, 4, 3, 4);
             Descargatag.Name = "Descargatag";
-            Descargatag.Size = new Size(1173, 965);
+            Descargatag.Size = new Size(1173, 899);
             Descargatag.TabIndex = 3;
             Descargatag.Text = "Descarga/Edicion Directa";
             Descargatag.UseVisualStyleBackColor = true;
@@ -1666,7 +1666,7 @@
             ConfiguracionTab.Margin = new Padding(3, 4, 3, 4);
             ConfiguracionTab.Name = "ConfiguracionTab";
             ConfiguracionTab.Padding = new Padding(3, 4, 3, 4);
-            ConfiguracionTab.Size = new Size(1173, 965);
+            ConfiguracionTab.Size = new Size(1173, 899);
             ConfiguracionTab.TabIndex = 4;
             ConfiguracionTab.Text = "Configuracion";
             ConfiguracionTab.UseVisualStyleBackColor = true;
@@ -1816,7 +1816,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1181, 998);
+            ClientSize = new Size(1181, 931);
             Controls.Add(tabControl1);
             Margin = new Padding(3, 4, 3, 4);
             MinimumSize = new Size(1196, 978);

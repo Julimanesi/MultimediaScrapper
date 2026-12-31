@@ -1350,9 +1350,30 @@ namespace GoogleScrapper
         {
             try
             {
+                // Limpiar panel previo
                 ImagenesFLPanel.Controls.Clear();
-                ImagenScrapper imagenScrapper = new ImagenScrapper(BuscarImagenesTXBX.Text, TamanioImagenCBX.SelectedIndex, 0, TipoImagenCBX.SelectedIndex, FechaImagenCBX.SelectedIndex);
+
+                // Mostrar indicador de carga
+                BuscarImagenBTN.Enabled = false;
+                BuscarImagenBTN.Text = "Buscando imágenes...";
+
+                // Crear instancia del scraper
+                ImagenScrapper imagenScrapper = new ImagenScrapper(
+                    BuscarImagenesTXBX.Text,
+                    TamanioImagenCBX.SelectedIndex,
+                    0,
+                    TipoImagenCBX.SelectedIndex,
+                    FechaImagenCBX.SelectedIndex
+                );
+
+                // Ejecutar la búsqueda de forma asíncrona
                 ImagenesLiks = await imagenScrapper.ObtenerLinksImagenes(0);
+
+                // Restaurar estado del botón
+                BuscarImagenBTN.Enabled = true;
+                BuscarImagenBTN.Text = "Buscar imágenes";
+
+                // Agregar las imágenes encontradas
                 foreach (ResultadoImagen link in ImagenesLiks)
                 {
                     ImagenesFLPanel.Controls.Add(CargarImagenEnPictureBox(link.URL));
@@ -1360,7 +1381,9 @@ namespace GoogleScrapper
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, "Error al intentar buscar las imagenes");
+                // Mostrar error sin bloquear la UI
+                MessageBox.Show(ex.Message, "Error al intentar buscar las imágenes",
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
         private void SelecTodoImagBTN_Click(object sender, EventArgs e)

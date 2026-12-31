@@ -470,16 +470,29 @@ namespace GoogleScrapper
                                 if (SalidaRTBX != null)
                                     SalidaRTBX.Text += EstadoLB?.Text ?? "";
                                 await ffmpeg.WaitForExitAsync();
-                                //TODO ver como mostrar el progreso de la compresion y como mostrar los errores
-                                //Ver como lo hace KDenlive?
-
-                                //var salidaError = await ffmpeg.StandardError.ReadToEndAsync();
-                                //if (salidaError != null && salidaError != "" && salidaError.Contains("ERROR", StringComparison.InvariantCultureIgnoreCase))
-                                //{
-                                //    erroresCont++;
-                                //    worker.ReportProgress(progreso, $"Error al comprimir el Archivo: {salidaError}");
-                                //    continue;
-                                //}
+                                var salidaError = await ffmpeg.StandardError.ReadToEndAsync();
+                                if (salidaError != null && salidaError != "" && salidaError.Contains("ERROR", StringComparison.InvariantCultureIgnoreCase))
+                                {
+                                    erroresCont++;
+                                    if (SalidaRTBX != null)
+                                        SalidaRTBX.Text += $"\nError al comprimir el Archivo: {salidaError}";
+                                    continue;
+                                }
+                                var salida = await ffmpeg.StandardOutput.ReadToEndAsync();
+                                if (salida != null && salida != "")
+                                {
+                                    if (SalidaRTBX != null)
+                                        SalidaRTBX.Text += salida;
+                                    // Extraer porcentaje de progreso de ffmpeg
+                                    var match = Regex.Match(salida, "progress=\\s*([0-9]+)\\s*\\/%", RegexOptions.Multiline);
+                                    if (match.Success)
+                                    {
+                                        var porcentaje = int.Parse(match.Groups[1].Value);
+                                        var progreso = (int)((decimal)porcentaje / Destinos.Count * 100);
+                                        if (ProgresoPB != null)
+                                            ProgresoPB.Value = progreso;
+                                    }
+                                }
                             }
                         }
                         catch (Exception ex)
